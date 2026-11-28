@@ -165,7 +165,7 @@ const SidebarHeader = () => {
     : pathname.startsWith("/mitra")
       ? "mitra"
       : (userData?.role ?? "mitra");
-  const logoPath = role === "internal" ? "/admin" : "/";
+  const logoPath = role === "internal" ? "/internal/home" : "/mitra/home";
 
   return (
     <Sidebar.Header>

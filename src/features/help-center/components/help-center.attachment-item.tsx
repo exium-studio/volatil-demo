@@ -13,6 +13,7 @@ import {
   ImageIcon,
   VideoIcon,
 } from "lucide-react";
+import { normalizeApiUrl } from "@/shared/utils/url/url.utils";
 import { memo } from "react";
 
 export const HelpCenterAttachmentItem = memo(
@@ -30,7 +31,8 @@ export const HelpCenterAttachmentItem = memo(
       attachment.storedFileName ??
       attachment.fileName ??
       `Lampiran-${index + 1}`;
-    const fileUrl = attachment.fileUrl ?? attachment.url;
+    const rawUrl = attachment.fileUrl ?? attachment.url;
+    const fileUrl = rawUrl ? normalizeApiUrl(rawUrl) : "";
     const isImage =
       attachment.mimeType?.startsWith("image/") ||
       attachment.fileType?.startsWith("image/");

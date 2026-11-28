@@ -11,6 +11,8 @@ export function ColorModeProvider(props: ThemeProviderProps) {
     <ThemeProvider
       attribute={"class"}
       defaultTheme={"light"}
+      storageKey={"volatil-color-mode"}
+      enableSystem={false}
       disableTransitionOnChange
       {...restProps}
     >

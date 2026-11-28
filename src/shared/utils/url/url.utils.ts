@@ -24,5 +24,11 @@ export const normalizeApiUrl = (url?: string): string => {
   }
   const cleanBase = getApiBaseUrl();
   const cleanPath = url.startsWith("/") ? url : `/${url}`;
+
+  // If cleanBase has a subpath (e.g. /jasaaksesigt) and cleanPath already starts with it, don't duplicate
+  if (cleanBase && cleanBase.startsWith("/") && cleanPath.startsWith(cleanBase)) {
+    return cleanPath;
+  }
+
   return `${cleanBase}${cleanPath}`;
 };
