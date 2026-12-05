@@ -28,6 +28,7 @@
       "sso_keycloak": "SSO Keycloak",
       "smtp_email": "Email - SMTP",
       "simponi_pnbp": "Billing SIMPONI",
+      "administrative_region": "Wilayah Administrasi",
       "security_monitoring": "Monitoring Keamanan",
       "help": "Tiket Laporan",
       "profile": "Profil"

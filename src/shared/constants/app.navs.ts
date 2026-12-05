@@ -15,6 +15,7 @@ import {
   LayersIcon,
   ListChecksIcon,
   MailIcon,
+  MapPinnedIcon,
   ReceiptTextIcon,
   ServerIcon,
   ShieldAlertIcon,
@@ -117,6 +118,11 @@ export const INTERNAL_APP_NAVS_MAP = {
     icon: CreditCardIcon,
     titleKey: "app.admin_navs.simponi_pnbp",
     pathname: "/internal/integrations/simponi",
+  },
+  administrative_region: {
+    icon: MapPinnedIcon,
+    titleKey: "app.admin_navs.administrative_region",
+    pathname: "/internal/integrations/administrative-region",
   },
   jobs: {
     icon: ListChecksIcon,

@@ -9,68 +9,74 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as DemoRouteImport } from './routes/demo'
-import { Route as PrivateRouteRouteImport } from './routes/_private/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DesignSystemUiRouteImport } from './routes/design-system/ui'
-import { Route as PublicRegistrationStatusRouteImport } from './routes/_public/registration-status'
-import { Route as PublicRegisterRouteImport } from './routes/_public/register'
+import { Route as PrivateRouteRouteImport } from './routes/_private/route'
+import { Route as DemoRouteImport } from './routes/demo'
 import { Route as PublicAdminRouteImport } from './routes/_public/admin'
-import { Route as AuthCallbackKeycloakRouteImport } from './routes/auth.callback.keycloak'
-import { Route as PrivateMitraWelcomeRouteImport } from './routes/_private/mitra/welcome'
-import { Route as PrivateMitraTransactionHistoryRouteImport } from './routes/_private/mitra/transaction-history'
-import { Route as PrivateMitraNotificationRouteImport } from './routes/_private/mitra/notification'
-import { Route as PrivateMitraMyDataRouteImport } from './routes/_private/mitra/my-data'
-import { Route as PrivateMitraHomeRouteImport } from './routes/_private/mitra/home'
-import { Route as PrivateMitraDataRequestRouteImport } from './routes/_private/mitra/data-request'
-import { Route as PrivateMitraCartRouteImport } from './routes/_private/mitra/cart'
-import { Route as PrivateInternalWelcomeRouteImport } from './routes/_private/internal/welcome'
-import { Route as PrivateInternalUserManagementRouteImport } from './routes/_private/internal/user-management'
-import { Route as PrivateInternalSecurityMonitoringRouteImport } from './routes/_private/internal/security-monitoring'
-import { Route as PrivateInternalOrderStatisticRouteImport } from './routes/_private/internal/order-statistic'
-import { Route as PrivateInternalOrderReviewRouteImport } from './routes/_private/internal/order-review'
-import { Route as PrivateInternalNotificationRouteImport } from './routes/_private/internal/notification'
-import { Route as PrivateInternalMitraRegistrationRouteImport } from './routes/_private/internal/mitra-registration'
-import { Route as PrivateInternalMasterIgtLayerRouteImport } from './routes/_private/internal/master-igt-layer'
-import { Route as PrivateInternalMasterGeoserverRouteImport } from './routes/_private/internal/master-geoserver'
-import { Route as PrivateInternalJobsRouteImport } from './routes/_private/internal/jobs'
+import { Route as PublicRegisterRouteImport } from './routes/_public/register'
+import { Route as PublicRegistrationStatusRouteImport } from './routes/_public/registration-status'
+import { Route as DesignSystemUiRouteImport } from './routes/design-system/ui'
 import { Route as PrivateInternalHomeRouteImport } from './routes/_private/internal/home'
-import { Route as PrivateMitraMyDataIndexRouteImport } from './routes/_private/mitra/my-data.index'
-import { Route as PrivateMitraHelpCenterIndexRouteImport } from './routes/_private/mitra/help-center.index'
-import { Route as PrivateInternalOrderReviewIndexRouteImport } from './routes/_private/internal/order-review.index'
-import { Route as PrivateInternalMitraRegistrationIndexRouteImport } from './routes/_private/internal/mitra-registration.index'
-import { Route as PrivateInternalMasterIgtLayerIndexRouteImport } from './routes/_private/internal/master-igt-layer.index'
+import { Route as PrivateInternalJobsRouteImport } from './routes/_private/internal/jobs'
+import { Route as PrivateInternalMasterGeoserverRouteImport } from './routes/_private/internal/master-geoserver'
+import { Route as PrivateInternalMasterIgtLayerRouteImport } from './routes/_private/internal/master-igt-layer'
+import { Route as PrivateInternalMitraRegistrationRouteImport } from './routes/_private/internal/mitra-registration'
+import { Route as PrivateInternalNotificationRouteImport } from './routes/_private/internal/notification'
+import { Route as PrivateInternalOrderReviewRouteImport } from './routes/_private/internal/order-review'
+import { Route as PrivateInternalOrderStatisticRouteImport } from './routes/_private/internal/order-statistic'
+import { Route as PrivateInternalSecurityMonitoringRouteImport } from './routes/_private/internal/security-monitoring'
+import { Route as PrivateInternalUserManagementRouteImport } from './routes/_private/internal/user-management'
+import { Route as PrivateInternalWelcomeRouteImport } from './routes/_private/internal/welcome'
+import { Route as PrivateMitraCartRouteImport } from './routes/_private/mitra/cart'
+import { Route as PrivateMitraDataRequestRouteImport } from './routes/_private/mitra/data-request'
+import { Route as PrivateMitraHomeRouteImport } from './routes/_private/mitra/home'
+import { Route as PrivateMitraMyDataRouteImport } from './routes/_private/mitra/my-data'
+import { Route as PrivateMitraNotificationRouteImport } from './routes/_private/mitra/notification'
+import { Route as PrivateMitraTransactionHistoryRouteImport } from './routes/_private/mitra/transaction-history'
+import { Route as PrivateMitraWelcomeRouteImport } from './routes/_private/mitra/welcome'
+import { Route as AuthCallbackKeycloakRouteImport } from './routes/auth.callback.keycloak'
 import { Route as PrivateInternalHelpCenterIndexRouteImport } from './routes/_private/internal/help-center.index'
-import { Route as PrivateMitraMyDataWorkspaceIdRouteImport } from './routes/_private/mitra/my-data.$workspaceId'
-import { Route as PrivateMitraHelpCenterTicketIdRouteImport } from './routes/_private/mitra/help-center.$ticketId'
-import { Route as PrivateMitraBillingBillingCodeRouteImport } from './routes/_private/mitra/billing.$billingCode'
-import { Route as PrivateInternalOrderReviewOrderIdRouteImport } from './routes/_private/internal/order-review.$orderId'
-import { Route as PrivateInternalMitraRegistrationRegistrationIdRouteImport } from './routes/_private/internal/mitra-registration.$registrationId'
-import { Route as PrivateInternalMasterIgtLayerLayerIdRouteImport } from './routes/_private/internal/master-igt-layer.$layerId'
-import { Route as PrivateInternalIntegrationsSsoRouteImport } from './routes/_private/internal/integrations.sso'
-import { Route as PrivateInternalIntegrationsSmtpRouteImport } from './routes/_private/internal/integrations.smtp'
-import { Route as PrivateInternalIntegrationsSimponiRouteImport } from './routes/_private/internal/integrations.simponi'
 import { Route as PrivateInternalHelpCenterTicketIdRouteImport } from './routes/_private/internal/help-center.$ticketId'
+import { Route as PrivateInternalIntegrationsAdministrativeRegionRouteImport } from './routes/_private/internal/integrations.administrative-region'
+import { Route as PrivateInternalIntegrationsSimponiRouteImport } from './routes/_private/internal/integrations.simponi'
+import { Route as PrivateInternalIntegrationsSmtpRouteImport } from './routes/_private/internal/integrations.smtp'
+import { Route as PrivateInternalIntegrationsSsoRouteImport } from './routes/_private/internal/integrations.sso'
+import { Route as PrivateInternalMasterIgtLayerIndexRouteImport } from './routes/_private/internal/master-igt-layer.index'
+import { Route as PrivateInternalMasterIgtLayerLayerIdRouteImport } from './routes/_private/internal/master-igt-layer.$layerId'
+import { Route as PrivateInternalMitraRegistrationIndexRouteImport } from './routes/_private/internal/mitra-registration.index'
+import { Route as PrivateInternalMitraRegistrationRegistrationIdRouteImport } from './routes/_private/internal/mitra-registration.$registrationId'
+import { Route as PrivateInternalOrderReviewIndexRouteImport } from './routes/_private/internal/order-review.index'
+import { Route as PrivateInternalOrderReviewOrderIdRouteImport } from './routes/_private/internal/order-review.$orderId'
+import { Route as PrivateMitraBillingBillingCodeRouteImport } from './routes/_private/mitra/billing.$billingCode'
+import { Route as PrivateMitraHelpCenterIndexRouteImport } from './routes/_private/mitra/help-center.index'
+import { Route as PrivateMitraHelpCenterTicketIdRouteImport } from './routes/_private/mitra/help-center.$ticketId'
+import { Route as PrivateMitraMyDataIndexRouteImport } from './routes/_private/mitra/my-data.index'
+import { Route as PrivateMitraMyDataWorkspaceIdRouteImport } from './routes/_private/mitra/my-data.$workspaceId'
 import { Route as PrivateInternalOrderReviewOrderIdIndexRouteImport } from './routes/_private/internal/order-review.$orderId.index'
 import { Route as PrivateInternalOrderReviewOrderIdLayerLayerIdRouteImport } from './routes/_private/internal/order-review.$orderId.layer.$layerId'
 
-const DemoRoute = DemoRouteImport.update({
-  id: '/demo',
-  path: '/demo',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivateRouteRoute = PrivateRouteRouteImport.update({
   id: '/_private',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DesignSystemUiRoute = DesignSystemUiRouteImport.update({
-  id: '/design-system/ui',
-  path: '/design-system/ui',
+const PublicAdminRoute = PublicAdminRouteImport.update({
+  id: '/_public/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicRegisterRoute = PublicRegisterRouteImport.update({
+  id: '/_public/register',
+  path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PublicRegistrationStatusRoute =
@@ -79,97 +85,25 @@ const PublicRegistrationStatusRoute =
     path: '/registration-status',
     getParentRoute: () => rootRouteImport,
   } as any)
-const PublicRegisterRoute = PublicRegisterRouteImport.update({
-  id: '/_public/register',
-  path: '/register',
+const DesignSystemUiRoute = DesignSystemUiRouteImport.update({
+  id: '/design-system/ui',
+  path: '/design-system/ui',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PublicAdminRoute = PublicAdminRouteImport.update({
-  id: '/_public/admin',
-  path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthCallbackKeycloakRoute = AuthCallbackKeycloakRouteImport.update({
-  id: '/auth/callback/keycloak',
-  path: '/auth/callback/keycloak',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivateMitraWelcomeRoute = PrivateMitraWelcomeRouteImport.update({
-  id: '/mitra/welcome',
-  path: '/mitra/welcome',
+const PrivateInternalHomeRoute = PrivateInternalHomeRouteImport.update({
+  id: '/internal/home',
+  path: '/internal/home',
   getParentRoute: () => PrivateRouteRoute,
 } as any)
-const PrivateMitraTransactionHistoryRoute =
-  PrivateMitraTransactionHistoryRouteImport.update({
-    id: '/mitra/transaction-history',
-    path: '/mitra/transaction-history',
-    getParentRoute: () => PrivateRouteRoute,
-  } as any)
-const PrivateMitraNotificationRoute =
-  PrivateMitraNotificationRouteImport.update({
-    id: '/mitra/notification',
-    path: '/mitra/notification',
-    getParentRoute: () => PrivateRouteRoute,
-  } as any)
-const PrivateMitraMyDataRoute = PrivateMitraMyDataRouteImport.update({
-  id: '/mitra/my-data',
-  path: '/mitra/my-data',
+const PrivateInternalJobsRoute = PrivateInternalJobsRouteImport.update({
+  id: '/internal/jobs',
+  path: '/internal/jobs',
   getParentRoute: () => PrivateRouteRoute,
 } as any)
-const PrivateMitraHomeRoute = PrivateMitraHomeRouteImport.update({
-  id: '/mitra/home',
-  path: '/mitra/home',
-  getParentRoute: () => PrivateRouteRoute,
-} as any)
-const PrivateMitraDataRequestRoute = PrivateMitraDataRequestRouteImport.update({
-  id: '/mitra/data-request',
-  path: '/mitra/data-request',
-  getParentRoute: () => PrivateRouteRoute,
-} as any)
-const PrivateMitraCartRoute = PrivateMitraCartRouteImport.update({
-  id: '/mitra/cart',
-  path: '/mitra/cart',
-  getParentRoute: () => PrivateRouteRoute,
-} as any)
-const PrivateInternalWelcomeRoute = PrivateInternalWelcomeRouteImport.update({
-  id: '/internal/welcome',
-  path: '/internal/welcome',
-  getParentRoute: () => PrivateRouteRoute,
-} as any)
-const PrivateInternalUserManagementRoute =
-  PrivateInternalUserManagementRouteImport.update({
-    id: '/internal/user-management',
-    path: '/internal/user-management',
-    getParentRoute: () => PrivateRouteRoute,
-  } as any)
-const PrivateInternalSecurityMonitoringRoute =
-  PrivateInternalSecurityMonitoringRouteImport.update({
-    id: '/internal/security-monitoring',
-    path: '/internal/security-monitoring',
-    getParentRoute: () => PrivateRouteRoute,
-  } as any)
-const PrivateInternalOrderStatisticRoute =
-  PrivateInternalOrderStatisticRouteImport.update({
-    id: '/internal/order-statistic',
-    path: '/internal/order-statistic',
-    getParentRoute: () => PrivateRouteRoute,
-  } as any)
-const PrivateInternalOrderReviewRoute =
-  PrivateInternalOrderReviewRouteImport.update({
-    id: '/internal/order-review',
-    path: '/internal/order-review',
-    getParentRoute: () => PrivateRouteRoute,
-  } as any)
-const PrivateInternalNotificationRoute =
-  PrivateInternalNotificationRouteImport.update({
-    id: '/internal/notification',
-    path: '/internal/notification',
-    getParentRoute: () => PrivateRouteRoute,
-  } as any)
-const PrivateInternalMitraRegistrationRoute =
-  PrivateInternalMitraRegistrationRouteImport.update({
-    id: '/internal/mitra-registration',
-    path: '/internal/mitra-registration',
+const PrivateInternalMasterGeoserverRoute =
+  PrivateInternalMasterGeoserverRouteImport.update({
+    id: '/internal/master-geoserver',
+    path: '/internal/master-geoserver',
     getParentRoute: () => PrivateRouteRoute,
   } as any)
 const PrivateInternalMasterIgtLayerRoute =
@@ -178,103 +112,105 @@ const PrivateInternalMasterIgtLayerRoute =
     path: '/internal/master-igt-layer',
     getParentRoute: () => PrivateRouteRoute,
   } as any)
-const PrivateInternalMasterGeoserverRoute =
-  PrivateInternalMasterGeoserverRouteImport.update({
-    id: '/internal/master-geoserver',
-    path: '/internal/master-geoserver',
+const PrivateInternalMitraRegistrationRoute =
+  PrivateInternalMitraRegistrationRouteImport.update({
+    id: '/internal/mitra-registration',
+    path: '/internal/mitra-registration',
     getParentRoute: () => PrivateRouteRoute,
   } as any)
-const PrivateInternalJobsRoute = PrivateInternalJobsRouteImport.update({
-  id: '/internal/jobs',
-  path: '/internal/jobs',
-  getParentRoute: () => PrivateRouteRoute,
-} as any)
-const PrivateInternalHomeRoute = PrivateInternalHomeRouteImport.update({
-  id: '/internal/home',
-  path: '/internal/home',
-  getParentRoute: () => PrivateRouteRoute,
-} as any)
-const PrivateMitraMyDataIndexRoute = PrivateMitraMyDataIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => PrivateMitraMyDataRoute,
-} as any)
-const PrivateMitraHelpCenterIndexRoute =
-  PrivateMitraHelpCenterIndexRouteImport.update({
-    id: '/mitra/help-center/',
-    path: '/mitra/help-center/',
+const PrivateInternalNotificationRoute =
+  PrivateInternalNotificationRouteImport.update({
+    id: '/internal/notification',
+    path: '/internal/notification',
     getParentRoute: () => PrivateRouteRoute,
   } as any)
-const PrivateInternalOrderReviewIndexRoute =
-  PrivateInternalOrderReviewIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => PrivateInternalOrderReviewRoute,
+const PrivateInternalOrderReviewRoute =
+  PrivateInternalOrderReviewRouteImport.update({
+    id: '/internal/order-review',
+    path: '/internal/order-review',
+    getParentRoute: () => PrivateRouteRoute,
   } as any)
-const PrivateInternalMitraRegistrationIndexRoute =
-  PrivateInternalMitraRegistrationIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => PrivateInternalMitraRegistrationRoute,
+const PrivateInternalOrderStatisticRoute =
+  PrivateInternalOrderStatisticRouteImport.update({
+    id: '/internal/order-statistic',
+    path: '/internal/order-statistic',
+    getParentRoute: () => PrivateRouteRoute,
   } as any)
-const PrivateInternalMasterIgtLayerIndexRoute =
-  PrivateInternalMasterIgtLayerIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => PrivateInternalMasterIgtLayerRoute,
+const PrivateInternalSecurityMonitoringRoute =
+  PrivateInternalSecurityMonitoringRouteImport.update({
+    id: '/internal/security-monitoring',
+    path: '/internal/security-monitoring',
+    getParentRoute: () => PrivateRouteRoute,
   } as any)
+const PrivateInternalUserManagementRoute =
+  PrivateInternalUserManagementRouteImport.update({
+    id: '/internal/user-management',
+    path: '/internal/user-management',
+    getParentRoute: () => PrivateRouteRoute,
+  } as any)
+const PrivateInternalWelcomeRoute = PrivateInternalWelcomeRouteImport.update({
+  id: '/internal/welcome',
+  path: '/internal/welcome',
+  getParentRoute: () => PrivateRouteRoute,
+} as any)
+const PrivateMitraCartRoute = PrivateMitraCartRouteImport.update({
+  id: '/mitra/cart',
+  path: '/mitra/cart',
+  getParentRoute: () => PrivateRouteRoute,
+} as any)
+const PrivateMitraDataRequestRoute = PrivateMitraDataRequestRouteImport.update({
+  id: '/mitra/data-request',
+  path: '/mitra/data-request',
+  getParentRoute: () => PrivateRouteRoute,
+} as any)
+const PrivateMitraHomeRoute = PrivateMitraHomeRouteImport.update({
+  id: '/mitra/home',
+  path: '/mitra/home',
+  getParentRoute: () => PrivateRouteRoute,
+} as any)
+const PrivateMitraMyDataRoute = PrivateMitraMyDataRouteImport.update({
+  id: '/mitra/my-data',
+  path: '/mitra/my-data',
+  getParentRoute: () => PrivateRouteRoute,
+} as any)
+const PrivateMitraNotificationRoute =
+  PrivateMitraNotificationRouteImport.update({
+    id: '/mitra/notification',
+    path: '/mitra/notification',
+    getParentRoute: () => PrivateRouteRoute,
+  } as any)
+const PrivateMitraTransactionHistoryRoute =
+  PrivateMitraTransactionHistoryRouteImport.update({
+    id: '/mitra/transaction-history',
+    path: '/mitra/transaction-history',
+    getParentRoute: () => PrivateRouteRoute,
+  } as any)
+const PrivateMitraWelcomeRoute = PrivateMitraWelcomeRouteImport.update({
+  id: '/mitra/welcome',
+  path: '/mitra/welcome',
+  getParentRoute: () => PrivateRouteRoute,
+} as any)
+const AuthCallbackKeycloakRoute = AuthCallbackKeycloakRouteImport.update({
+  id: '/auth/callback/keycloak',
+  path: '/auth/callback/keycloak',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivateInternalHelpCenterIndexRoute =
   PrivateInternalHelpCenterIndexRouteImport.update({
     id: '/internal/help-center/',
     path: '/internal/help-center/',
     getParentRoute: () => PrivateRouteRoute,
   } as any)
-const PrivateMitraMyDataWorkspaceIdRoute =
-  PrivateMitraMyDataWorkspaceIdRouteImport.update({
-    id: '/$workspaceId',
-    path: '/$workspaceId',
-    getParentRoute: () => PrivateMitraMyDataRoute,
-  } as any)
-const PrivateMitraHelpCenterTicketIdRoute =
-  PrivateMitraHelpCenterTicketIdRouteImport.update({
-    id: '/mitra/help-center/$ticketId',
-    path: '/mitra/help-center/$ticketId',
+const PrivateInternalHelpCenterTicketIdRoute =
+  PrivateInternalHelpCenterTicketIdRouteImport.update({
+    id: '/internal/help-center/$ticketId',
+    path: '/internal/help-center/$ticketId',
     getParentRoute: () => PrivateRouteRoute,
   } as any)
-const PrivateMitraBillingBillingCodeRoute =
-  PrivateMitraBillingBillingCodeRouteImport.update({
-    id: '/mitra/billing/$billingCode',
-    path: '/mitra/billing/$billingCode',
-    getParentRoute: () => PrivateRouteRoute,
-  } as any)
-const PrivateInternalOrderReviewOrderIdRoute =
-  PrivateInternalOrderReviewOrderIdRouteImport.update({
-    id: '/$orderId',
-    path: '/$orderId',
-    getParentRoute: () => PrivateInternalOrderReviewRoute,
-  } as any)
-const PrivateInternalMitraRegistrationRegistrationIdRoute =
-  PrivateInternalMitraRegistrationRegistrationIdRouteImport.update({
-    id: '/$registrationId',
-    path: '/$registrationId',
-    getParentRoute: () => PrivateInternalMitraRegistrationRoute,
-  } as any)
-const PrivateInternalMasterIgtLayerLayerIdRoute =
-  PrivateInternalMasterIgtLayerLayerIdRouteImport.update({
-    id: '/$layerId',
-    path: '/$layerId',
-    getParentRoute: () => PrivateInternalMasterIgtLayerRoute,
-  } as any)
-const PrivateInternalIntegrationsSsoRoute =
-  PrivateInternalIntegrationsSsoRouteImport.update({
-    id: '/internal/integrations/sso',
-    path: '/internal/integrations/sso',
-    getParentRoute: () => PrivateRouteRoute,
-  } as any)
-const PrivateInternalIntegrationsSmtpRoute =
-  PrivateInternalIntegrationsSmtpRouteImport.update({
-    id: '/internal/integrations/smtp',
-    path: '/internal/integrations/smtp',
+const PrivateInternalIntegrationsAdministrativeRegionRoute =
+  PrivateInternalIntegrationsAdministrativeRegionRouteImport.update({
+    id: '/internal/integrations/administrative-region',
+    path: '/internal/integrations/administrative-region',
     getParentRoute: () => PrivateRouteRoute,
   } as any)
 const PrivateInternalIntegrationsSimponiRoute =
@@ -283,11 +219,82 @@ const PrivateInternalIntegrationsSimponiRoute =
     path: '/internal/integrations/simponi',
     getParentRoute: () => PrivateRouteRoute,
   } as any)
-const PrivateInternalHelpCenterTicketIdRoute =
-  PrivateInternalHelpCenterTicketIdRouteImport.update({
-    id: '/internal/help-center/$ticketId',
-    path: '/internal/help-center/$ticketId',
+const PrivateInternalIntegrationsSmtpRoute =
+  PrivateInternalIntegrationsSmtpRouteImport.update({
+    id: '/internal/integrations/smtp',
+    path: '/internal/integrations/smtp',
     getParentRoute: () => PrivateRouteRoute,
+  } as any)
+const PrivateInternalIntegrationsSsoRoute =
+  PrivateInternalIntegrationsSsoRouteImport.update({
+    id: '/internal/integrations/sso',
+    path: '/internal/integrations/sso',
+    getParentRoute: () => PrivateRouteRoute,
+  } as any)
+const PrivateInternalMasterIgtLayerIndexRoute =
+  PrivateInternalMasterIgtLayerIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => PrivateInternalMasterIgtLayerRoute,
+  } as any)
+const PrivateInternalMasterIgtLayerLayerIdRoute =
+  PrivateInternalMasterIgtLayerLayerIdRouteImport.update({
+    id: '/$layerId',
+    path: '/$layerId',
+    getParentRoute: () => PrivateInternalMasterIgtLayerRoute,
+  } as any)
+const PrivateInternalMitraRegistrationIndexRoute =
+  PrivateInternalMitraRegistrationIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => PrivateInternalMitraRegistrationRoute,
+  } as any)
+const PrivateInternalMitraRegistrationRegistrationIdRoute =
+  PrivateInternalMitraRegistrationRegistrationIdRouteImport.update({
+    id: '/$registrationId',
+    path: '/$registrationId',
+    getParentRoute: () => PrivateInternalMitraRegistrationRoute,
+  } as any)
+const PrivateInternalOrderReviewIndexRoute =
+  PrivateInternalOrderReviewIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => PrivateInternalOrderReviewRoute,
+  } as any)
+const PrivateInternalOrderReviewOrderIdRoute =
+  PrivateInternalOrderReviewOrderIdRouteImport.update({
+    id: '/$orderId',
+    path: '/$orderId',
+    getParentRoute: () => PrivateInternalOrderReviewRoute,
+  } as any)
+const PrivateMitraBillingBillingCodeRoute =
+  PrivateMitraBillingBillingCodeRouteImport.update({
+    id: '/mitra/billing/$billingCode',
+    path: '/mitra/billing/$billingCode',
+    getParentRoute: () => PrivateRouteRoute,
+  } as any)
+const PrivateMitraHelpCenterIndexRoute =
+  PrivateMitraHelpCenterIndexRouteImport.update({
+    id: '/mitra/help-center/',
+    path: '/mitra/help-center/',
+    getParentRoute: () => PrivateRouteRoute,
+  } as any)
+const PrivateMitraHelpCenterTicketIdRoute =
+  PrivateMitraHelpCenterTicketIdRouteImport.update({
+    id: '/mitra/help-center/$ticketId',
+    path: '/mitra/help-center/$ticketId',
+    getParentRoute: () => PrivateRouteRoute,
+  } as any)
+const PrivateMitraMyDataIndexRoute = PrivateMitraMyDataIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PrivateMitraMyDataRoute,
+} as any)
+const PrivateMitraMyDataWorkspaceIdRoute =
+  PrivateMitraMyDataWorkspaceIdRouteImport.update({
+    id: '/$workspaceId',
+    path: '/$workspaceId',
+    getParentRoute: () => PrivateMitraMyDataRoute,
   } as any)
 const PrivateInternalOrderReviewOrderIdIndexRoute =
   PrivateInternalOrderReviewOrderIdIndexRouteImport.update({
@@ -329,6 +336,7 @@ export interface FileRoutesByFullPath {
   '/mitra/welcome': typeof PrivateMitraWelcomeRoute
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
   '/internal/help-center/$ticketId': typeof PrivateInternalHelpCenterTicketIdRoute
+  '/internal/integrations/administrative-region': typeof PrivateInternalIntegrationsAdministrativeRegionRoute
   '/internal/integrations/simponi': typeof PrivateInternalIntegrationsSimponiRoute
   '/internal/integrations/smtp': typeof PrivateInternalIntegrationsSmtpRoute
   '/internal/integrations/sso': typeof PrivateInternalIntegrationsSsoRoute
@@ -370,6 +378,7 @@ export interface FileRoutesByTo {
   '/mitra/welcome': typeof PrivateMitraWelcomeRoute
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
   '/internal/help-center/$ticketId': typeof PrivateInternalHelpCenterTicketIdRoute
+  '/internal/integrations/administrative-region': typeof PrivateInternalIntegrationsAdministrativeRegionRoute
   '/internal/integrations/simponi': typeof PrivateInternalIntegrationsSimponiRoute
   '/internal/integrations/smtp': typeof PrivateInternalIntegrationsSmtpRoute
   '/internal/integrations/sso': typeof PrivateInternalIntegrationsSsoRoute
@@ -416,6 +425,7 @@ export interface FileRoutesById {
   '/_private/mitra/welcome': typeof PrivateMitraWelcomeRoute
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
   '/_private/internal/help-center/$ticketId': typeof PrivateInternalHelpCenterTicketIdRoute
+  '/_private/internal/integrations/administrative-region': typeof PrivateInternalIntegrationsAdministrativeRegionRoute
   '/_private/internal/integrations/simponi': typeof PrivateInternalIntegrationsSimponiRoute
   '/_private/internal/integrations/smtp': typeof PrivateInternalIntegrationsSmtpRoute
   '/_private/internal/integrations/sso': typeof PrivateInternalIntegrationsSsoRoute
@@ -463,6 +473,7 @@ export interface FileRouteTypes {
     | '/mitra/welcome'
     | '/auth/callback/keycloak'
     | '/internal/help-center/$ticketId'
+    | '/internal/integrations/administrative-region'
     | '/internal/integrations/simponi'
     | '/internal/integrations/smtp'
     | '/internal/integrations/sso'
@@ -504,6 +515,7 @@ export interface FileRouteTypes {
     | '/mitra/welcome'
     | '/auth/callback/keycloak'
     | '/internal/help-center/$ticketId'
+    | '/internal/integrations/administrative-region'
     | '/internal/integrations/simponi'
     | '/internal/integrations/smtp'
     | '/internal/integrations/sso'
@@ -549,6 +561,7 @@ export interface FileRouteTypes {
     | '/_private/mitra/welcome'
     | '/auth/callback/keycloak'
     | '/_private/internal/help-center/$ticketId'
+    | '/_private/internal/integrations/administrative-region'
     | '/_private/internal/integrations/simponi'
     | '/_private/internal/integrations/smtp'
     | '/_private/internal/integrations/sso'
@@ -581,11 +594,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/demo': {
-      id: '/demo'
-      path: '/demo'
-      fullPath: '/demo'
-      preLoaderRoute: typeof DemoRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_private': {
@@ -595,32 +608,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/design-system/ui': {
-      id: '/design-system/ui'
-      path: '/design-system/ui'
-      fullPath: '/design-system/ui'
-      preLoaderRoute: typeof DesignSystemUiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_public/registration-status': {
-      id: '/_public/registration-status'
-      path: '/registration-status'
-      fullPath: '/registration-status'
-      preLoaderRoute: typeof PublicRegistrationStatusRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_public/register': {
-      id: '/_public/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof PublicRegisterRouteImport
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_public/admin': {
@@ -630,123 +622,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/callback/keycloak': {
-      id: '/auth/callback/keycloak'
-      path: '/auth/callback/keycloak'
-      fullPath: '/auth/callback/keycloak'
-      preLoaderRoute: typeof AuthCallbackKeycloakRouteImport
+    '/_public/register': {
+      id: '/_public/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof PublicRegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_private/mitra/welcome': {
-      id: '/_private/mitra/welcome'
-      path: '/mitra/welcome'
-      fullPath: '/mitra/welcome'
-      preLoaderRoute: typeof PrivateMitraWelcomeRouteImport
-      parentRoute: typeof PrivateRouteRoute
+    '/_public/registration-status': {
+      id: '/_public/registration-status'
+      path: '/registration-status'
+      fullPath: '/registration-status'
+      preLoaderRoute: typeof PublicRegistrationStatusRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_private/mitra/transaction-history': {
-      id: '/_private/mitra/transaction-history'
-      path: '/mitra/transaction-history'
-      fullPath: '/mitra/transaction-history'
-      preLoaderRoute: typeof PrivateMitraTransactionHistoryRouteImport
-      parentRoute: typeof PrivateRouteRoute
+    '/design-system/ui': {
+      id: '/design-system/ui'
+      path: '/design-system/ui'
+      fullPath: '/design-system/ui'
+      preLoaderRoute: typeof DesignSystemUiRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_private/mitra/notification': {
-      id: '/_private/mitra/notification'
-      path: '/mitra/notification'
-      fullPath: '/mitra/notification'
-      preLoaderRoute: typeof PrivateMitraNotificationRouteImport
-      parentRoute: typeof PrivateRouteRoute
-    }
-    '/_private/mitra/my-data': {
-      id: '/_private/mitra/my-data'
-      path: '/mitra/my-data'
-      fullPath: '/mitra/my-data'
-      preLoaderRoute: typeof PrivateMitraMyDataRouteImport
-      parentRoute: typeof PrivateRouteRoute
-    }
-    '/_private/mitra/home': {
-      id: '/_private/mitra/home'
-      path: '/mitra/home'
-      fullPath: '/mitra/home'
-      preLoaderRoute: typeof PrivateMitraHomeRouteImport
-      parentRoute: typeof PrivateRouteRoute
-    }
-    '/_private/mitra/data-request': {
-      id: '/_private/mitra/data-request'
-      path: '/mitra/data-request'
-      fullPath: '/mitra/data-request'
-      preLoaderRoute: typeof PrivateMitraDataRequestRouteImport
-      parentRoute: typeof PrivateRouteRoute
-    }
-    '/_private/mitra/cart': {
-      id: '/_private/mitra/cart'
-      path: '/mitra/cart'
-      fullPath: '/mitra/cart'
-      preLoaderRoute: typeof PrivateMitraCartRouteImport
-      parentRoute: typeof PrivateRouteRoute
-    }
-    '/_private/internal/welcome': {
-      id: '/_private/internal/welcome'
-      path: '/internal/welcome'
-      fullPath: '/internal/welcome'
-      preLoaderRoute: typeof PrivateInternalWelcomeRouteImport
-      parentRoute: typeof PrivateRouteRoute
-    }
-    '/_private/internal/user-management': {
-      id: '/_private/internal/user-management'
-      path: '/internal/user-management'
-      fullPath: '/internal/user-management'
-      preLoaderRoute: typeof PrivateInternalUserManagementRouteImport
-      parentRoute: typeof PrivateRouteRoute
-    }
-    '/_private/internal/security-monitoring': {
-      id: '/_private/internal/security-monitoring'
-      path: '/internal/security-monitoring'
-      fullPath: '/internal/security-monitoring'
-      preLoaderRoute: typeof PrivateInternalSecurityMonitoringRouteImport
-      parentRoute: typeof PrivateRouteRoute
-    }
-    '/_private/internal/order-statistic': {
-      id: '/_private/internal/order-statistic'
-      path: '/internal/order-statistic'
-      fullPath: '/internal/order-statistic'
-      preLoaderRoute: typeof PrivateInternalOrderStatisticRouteImport
-      parentRoute: typeof PrivateRouteRoute
-    }
-    '/_private/internal/order-review': {
-      id: '/_private/internal/order-review'
-      path: '/internal/order-review'
-      fullPath: '/internal/order-review'
-      preLoaderRoute: typeof PrivateInternalOrderReviewRouteImport
-      parentRoute: typeof PrivateRouteRoute
-    }
-    '/_private/internal/notification': {
-      id: '/_private/internal/notification'
-      path: '/internal/notification'
-      fullPath: '/internal/notification'
-      preLoaderRoute: typeof PrivateInternalNotificationRouteImport
-      parentRoute: typeof PrivateRouteRoute
-    }
-    '/_private/internal/mitra-registration': {
-      id: '/_private/internal/mitra-registration'
-      path: '/internal/mitra-registration'
-      fullPath: '/internal/mitra-registration'
-      preLoaderRoute: typeof PrivateInternalMitraRegistrationRouteImport
-      parentRoute: typeof PrivateRouteRoute
-    }
-    '/_private/internal/master-igt-layer': {
-      id: '/_private/internal/master-igt-layer'
-      path: '/internal/master-igt-layer'
-      fullPath: '/internal/master-igt-layer'
-      preLoaderRoute: typeof PrivateInternalMasterIgtLayerRouteImport
-      parentRoute: typeof PrivateRouteRoute
-    }
-    '/_private/internal/master-geoserver': {
-      id: '/_private/internal/master-geoserver'
-      path: '/internal/master-geoserver'
-      fullPath: '/internal/master-geoserver'
-      preLoaderRoute: typeof PrivateInternalMasterGeoserverRouteImport
+    '/_private/internal/home': {
+      id: '/_private/internal/home'
+      path: '/internal/home'
+      fullPath: '/internal/home'
+      preLoaderRoute: typeof PrivateInternalHomeRouteImport
       parentRoute: typeof PrivateRouteRoute
     }
     '/_private/internal/jobs': {
@@ -756,47 +657,124 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateInternalJobsRouteImport
       parentRoute: typeof PrivateRouteRoute
     }
-    '/_private/internal/home': {
-      id: '/_private/internal/home'
-      path: '/internal/home'
-      fullPath: '/internal/home'
-      preLoaderRoute: typeof PrivateInternalHomeRouteImport
+    '/_private/internal/master-geoserver': {
+      id: '/_private/internal/master-geoserver'
+      path: '/internal/master-geoserver'
+      fullPath: '/internal/master-geoserver'
+      preLoaderRoute: typeof PrivateInternalMasterGeoserverRouteImport
       parentRoute: typeof PrivateRouteRoute
     }
-    '/_private/mitra/my-data/': {
-      id: '/_private/mitra/my-data/'
-      path: '/'
-      fullPath: '/mitra/my-data/'
-      preLoaderRoute: typeof PrivateMitraMyDataIndexRouteImport
-      parentRoute: typeof PrivateMitraMyDataRoute
-    }
-    '/_private/mitra/help-center/': {
-      id: '/_private/mitra/help-center/'
-      path: '/mitra/help-center'
-      fullPath: '/mitra/help-center/'
-      preLoaderRoute: typeof PrivateMitraHelpCenterIndexRouteImport
+    '/_private/internal/master-igt-layer': {
+      id: '/_private/internal/master-igt-layer'
+      path: '/internal/master-igt-layer'
+      fullPath: '/internal/master-igt-layer'
+      preLoaderRoute: typeof PrivateInternalMasterIgtLayerRouteImport
       parentRoute: typeof PrivateRouteRoute
     }
-    '/_private/internal/order-review/': {
-      id: '/_private/internal/order-review/'
-      path: '/'
-      fullPath: '/internal/order-review/'
-      preLoaderRoute: typeof PrivateInternalOrderReviewIndexRouteImport
-      parentRoute: typeof PrivateInternalOrderReviewRoute
+    '/_private/internal/mitra-registration': {
+      id: '/_private/internal/mitra-registration'
+      path: '/internal/mitra-registration'
+      fullPath: '/internal/mitra-registration'
+      preLoaderRoute: typeof PrivateInternalMitraRegistrationRouteImport
+      parentRoute: typeof PrivateRouteRoute
     }
-    '/_private/internal/mitra-registration/': {
-      id: '/_private/internal/mitra-registration/'
-      path: '/'
-      fullPath: '/internal/mitra-registration/'
-      preLoaderRoute: typeof PrivateInternalMitraRegistrationIndexRouteImport
-      parentRoute: typeof PrivateInternalMitraRegistrationRoute
+    '/_private/internal/notification': {
+      id: '/_private/internal/notification'
+      path: '/internal/notification'
+      fullPath: '/internal/notification'
+      preLoaderRoute: typeof PrivateInternalNotificationRouteImport
+      parentRoute: typeof PrivateRouteRoute
     }
-    '/_private/internal/master-igt-layer/': {
-      id: '/_private/internal/master-igt-layer/'
-      path: '/'
-      fullPath: '/internal/master-igt-layer/'
-      preLoaderRoute: typeof PrivateInternalMasterIgtLayerIndexRouteImport
-      parentRoute: typeof PrivateInternalMasterIgtLayerRoute
+    '/_private/internal/order-review': {
+      id: '/_private/internal/order-review'
+      path: '/internal/order-review'
+      fullPath: '/internal/order-review'
+      preLoaderRoute: typeof PrivateInternalOrderReviewRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/internal/order-statistic': {
+      id: '/_private/internal/order-statistic'
+      path: '/internal/order-statistic'
+      fullPath: '/internal/order-statistic'
+      preLoaderRoute: typeof PrivateInternalOrderStatisticRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/internal/security-monitoring': {
+      id: '/_private/internal/security-monitoring'
+      path: '/internal/security-monitoring'
+      fullPath: '/internal/security-monitoring'
+      preLoaderRoute: typeof PrivateInternalSecurityMonitoringRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/internal/user-management': {
+      id: '/_private/internal/user-management'
+      path: '/internal/user-management'
+      fullPath: '/internal/user-management'
+      preLoaderRoute: typeof PrivateInternalUserManagementRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/internal/welcome': {
+      id: '/_private/internal/welcome'
+      path: '/internal/welcome'
+      fullPath: '/internal/welcome'
+      preLoaderRoute: typeof PrivateInternalWelcomeRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/mitra/cart': {
+      id: '/_private/mitra/cart'
+      path: '/mitra/cart'
+      fullPath: '/mitra/cart'
+      preLoaderRoute: typeof PrivateMitraCartRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/mitra/data-request': {
+      id: '/_private/mitra/data-request'
+      path: '/mitra/data-request'
+      fullPath: '/mitra/data-request'
+      preLoaderRoute: typeof PrivateMitraDataRequestRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/mitra/home': {
+      id: '/_private/mitra/home'
+      path: '/mitra/home'
+      fullPath: '/mitra/home'
+      preLoaderRoute: typeof PrivateMitraHomeRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/mitra/my-data': {
+      id: '/_private/mitra/my-data'
+      path: '/mitra/my-data'
+      fullPath: '/mitra/my-data'
+      preLoaderRoute: typeof PrivateMitraMyDataRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/mitra/notification': {
+      id: '/_private/mitra/notification'
+      path: '/mitra/notification'
+      fullPath: '/mitra/notification'
+      preLoaderRoute: typeof PrivateMitraNotificationRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/mitra/transaction-history': {
+      id: '/_private/mitra/transaction-history'
+      path: '/mitra/transaction-history'
+      fullPath: '/mitra/transaction-history'
+      preLoaderRoute: typeof PrivateMitraTransactionHistoryRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/mitra/welcome': {
+      id: '/_private/mitra/welcome'
+      path: '/mitra/welcome'
+      fullPath: '/mitra/welcome'
+      preLoaderRoute: typeof PrivateMitraWelcomeRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/auth/callback/keycloak': {
+      id: '/auth/callback/keycloak'
+      path: '/auth/callback/keycloak'
+      fullPath: '/auth/callback/keycloak'
+      preLoaderRoute: typeof AuthCallbackKeycloakRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_private/internal/help-center/': {
       id: '/_private/internal/help-center/'
@@ -805,60 +783,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateInternalHelpCenterIndexRouteImport
       parentRoute: typeof PrivateRouteRoute
     }
-    '/_private/mitra/my-data/$workspaceId': {
-      id: '/_private/mitra/my-data/$workspaceId'
-      path: '/$workspaceId'
-      fullPath: '/mitra/my-data/$workspaceId'
-      preLoaderRoute: typeof PrivateMitraMyDataWorkspaceIdRouteImport
-      parentRoute: typeof PrivateMitraMyDataRoute
-    }
-    '/_private/mitra/help-center/$ticketId': {
-      id: '/_private/mitra/help-center/$ticketId'
-      path: '/mitra/help-center/$ticketId'
-      fullPath: '/mitra/help-center/$ticketId'
-      preLoaderRoute: typeof PrivateMitraHelpCenterTicketIdRouteImport
+    '/_private/internal/help-center/$ticketId': {
+      id: '/_private/internal/help-center/$ticketId'
+      path: '/internal/help-center/$ticketId'
+      fullPath: '/internal/help-center/$ticketId'
+      preLoaderRoute: typeof PrivateInternalHelpCenterTicketIdRouteImport
       parentRoute: typeof PrivateRouteRoute
     }
-    '/_private/mitra/billing/$billingCode': {
-      id: '/_private/mitra/billing/$billingCode'
-      path: '/mitra/billing/$billingCode'
-      fullPath: '/mitra/billing/$billingCode'
-      preLoaderRoute: typeof PrivateMitraBillingBillingCodeRouteImport
-      parentRoute: typeof PrivateRouteRoute
-    }
-    '/_private/internal/order-review/$orderId': {
-      id: '/_private/internal/order-review/$orderId'
-      path: '/$orderId'
-      fullPath: '/internal/order-review/$orderId'
-      preLoaderRoute: typeof PrivateInternalOrderReviewOrderIdRouteImport
-      parentRoute: typeof PrivateInternalOrderReviewRoute
-    }
-    '/_private/internal/mitra-registration/$registrationId': {
-      id: '/_private/internal/mitra-registration/$registrationId'
-      path: '/$registrationId'
-      fullPath: '/internal/mitra-registration/$registrationId'
-      preLoaderRoute: typeof PrivateInternalMitraRegistrationRegistrationIdRouteImport
-      parentRoute: typeof PrivateInternalMitraRegistrationRoute
-    }
-    '/_private/internal/master-igt-layer/$layerId': {
-      id: '/_private/internal/master-igt-layer/$layerId'
-      path: '/$layerId'
-      fullPath: '/internal/master-igt-layer/$layerId'
-      preLoaderRoute: typeof PrivateInternalMasterIgtLayerLayerIdRouteImport
-      parentRoute: typeof PrivateInternalMasterIgtLayerRoute
-    }
-    '/_private/internal/integrations/sso': {
-      id: '/_private/internal/integrations/sso'
-      path: '/internal/integrations/sso'
-      fullPath: '/internal/integrations/sso'
-      preLoaderRoute: typeof PrivateInternalIntegrationsSsoRouteImport
-      parentRoute: typeof PrivateRouteRoute
-    }
-    '/_private/internal/integrations/smtp': {
-      id: '/_private/internal/integrations/smtp'
-      path: '/internal/integrations/smtp'
-      fullPath: '/internal/integrations/smtp'
-      preLoaderRoute: typeof PrivateInternalIntegrationsSmtpRouteImport
+    '/_private/internal/integrations/administrative-region': {
+      id: '/_private/internal/integrations/administrative-region'
+      path: '/internal/integrations/administrative-region'
+      fullPath: '/internal/integrations/administrative-region'
+      preLoaderRoute: typeof PrivateInternalIntegrationsAdministrativeRegionRouteImport
       parentRoute: typeof PrivateRouteRoute
     }
     '/_private/internal/integrations/simponi': {
@@ -868,12 +804,96 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateInternalIntegrationsSimponiRouteImport
       parentRoute: typeof PrivateRouteRoute
     }
-    '/_private/internal/help-center/$ticketId': {
-      id: '/_private/internal/help-center/$ticketId'
-      path: '/internal/help-center/$ticketId'
-      fullPath: '/internal/help-center/$ticketId'
-      preLoaderRoute: typeof PrivateInternalHelpCenterTicketIdRouteImport
+    '/_private/internal/integrations/smtp': {
+      id: '/_private/internal/integrations/smtp'
+      path: '/internal/integrations/smtp'
+      fullPath: '/internal/integrations/smtp'
+      preLoaderRoute: typeof PrivateInternalIntegrationsSmtpRouteImport
       parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/internal/integrations/sso': {
+      id: '/_private/internal/integrations/sso'
+      path: '/internal/integrations/sso'
+      fullPath: '/internal/integrations/sso'
+      preLoaderRoute: typeof PrivateInternalIntegrationsSsoRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/internal/master-igt-layer/': {
+      id: '/_private/internal/master-igt-layer/'
+      path: '/'
+      fullPath: '/internal/master-igt-layer/'
+      preLoaderRoute: typeof PrivateInternalMasterIgtLayerIndexRouteImport
+      parentRoute: typeof PrivateInternalMasterIgtLayerRoute
+    }
+    '/_private/internal/master-igt-layer/$layerId': {
+      id: '/_private/internal/master-igt-layer/$layerId'
+      path: '/$layerId'
+      fullPath: '/internal/master-igt-layer/$layerId'
+      preLoaderRoute: typeof PrivateInternalMasterIgtLayerLayerIdRouteImport
+      parentRoute: typeof PrivateInternalMasterIgtLayerRoute
+    }
+    '/_private/internal/mitra-registration/': {
+      id: '/_private/internal/mitra-registration/'
+      path: '/'
+      fullPath: '/internal/mitra-registration/'
+      preLoaderRoute: typeof PrivateInternalMitraRegistrationIndexRouteImport
+      parentRoute: typeof PrivateInternalMitraRegistrationRoute
+    }
+    '/_private/internal/mitra-registration/$registrationId': {
+      id: '/_private/internal/mitra-registration/$registrationId'
+      path: '/$registrationId'
+      fullPath: '/internal/mitra-registration/$registrationId'
+      preLoaderRoute: typeof PrivateInternalMitraRegistrationRegistrationIdRouteImport
+      parentRoute: typeof PrivateInternalMitraRegistrationRoute
+    }
+    '/_private/internal/order-review/': {
+      id: '/_private/internal/order-review/'
+      path: '/'
+      fullPath: '/internal/order-review/'
+      preLoaderRoute: typeof PrivateInternalOrderReviewIndexRouteImport
+      parentRoute: typeof PrivateInternalOrderReviewRoute
+    }
+    '/_private/internal/order-review/$orderId': {
+      id: '/_private/internal/order-review/$orderId'
+      path: '/$orderId'
+      fullPath: '/internal/order-review/$orderId'
+      preLoaderRoute: typeof PrivateInternalOrderReviewOrderIdRouteImport
+      parentRoute: typeof PrivateInternalOrderReviewRoute
+    }
+    '/_private/mitra/billing/$billingCode': {
+      id: '/_private/mitra/billing/$billingCode'
+      path: '/mitra/billing/$billingCode'
+      fullPath: '/mitra/billing/$billingCode'
+      preLoaderRoute: typeof PrivateMitraBillingBillingCodeRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/mitra/help-center/': {
+      id: '/_private/mitra/help-center/'
+      path: '/mitra/help-center'
+      fullPath: '/mitra/help-center/'
+      preLoaderRoute: typeof PrivateMitraHelpCenterIndexRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/mitra/help-center/$ticketId': {
+      id: '/_private/mitra/help-center/$ticketId'
+      path: '/mitra/help-center/$ticketId'
+      fullPath: '/mitra/help-center/$ticketId'
+      preLoaderRoute: typeof PrivateMitraHelpCenterTicketIdRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/mitra/my-data/': {
+      id: '/_private/mitra/my-data/'
+      path: '/'
+      fullPath: '/mitra/my-data/'
+      preLoaderRoute: typeof PrivateMitraMyDataIndexRouteImport
+      parentRoute: typeof PrivateMitraMyDataRoute
+    }
+    '/_private/mitra/my-data/$workspaceId': {
+      id: '/_private/mitra/my-data/$workspaceId'
+      path: '/$workspaceId'
+      fullPath: '/mitra/my-data/$workspaceId'
+      preLoaderRoute: typeof PrivateMitraMyDataWorkspaceIdRouteImport
+      parentRoute: typeof PrivateMitraMyDataRoute
     }
     '/_private/internal/order-review/$orderId/': {
       id: '/_private/internal/order-review/$orderId/'
@@ -996,6 +1016,7 @@ interface PrivateRouteRouteChildren {
   PrivateMitraTransactionHistoryRoute: typeof PrivateMitraTransactionHistoryRoute
   PrivateMitraWelcomeRoute: typeof PrivateMitraWelcomeRoute
   PrivateInternalHelpCenterTicketIdRoute: typeof PrivateInternalHelpCenterTicketIdRoute
+  PrivateInternalIntegrationsAdministrativeRegionRoute: typeof PrivateInternalIntegrationsAdministrativeRegionRoute
   PrivateInternalIntegrationsSimponiRoute: typeof PrivateInternalIntegrationsSimponiRoute
   PrivateInternalIntegrationsSmtpRoute: typeof PrivateInternalIntegrationsSmtpRoute
   PrivateInternalIntegrationsSsoRoute: typeof PrivateInternalIntegrationsSsoRoute
@@ -1029,6 +1050,8 @@ const PrivateRouteRouteChildren: PrivateRouteRouteChildren = {
   PrivateMitraWelcomeRoute: PrivateMitraWelcomeRoute,
   PrivateInternalHelpCenterTicketIdRoute:
     PrivateInternalHelpCenterTicketIdRoute,
+  PrivateInternalIntegrationsAdministrativeRegionRoute:
+    PrivateInternalIntegrationsAdministrativeRegionRoute,
   PrivateInternalIntegrationsSimponiRoute:
     PrivateInternalIntegrationsSimponiRoute,
   PrivateInternalIntegrationsSmtpRoute: PrivateInternalIntegrationsSmtpRoute,

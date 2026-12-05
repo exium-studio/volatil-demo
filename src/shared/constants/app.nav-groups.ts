@@ -40,6 +40,7 @@ export const INTERNAL_APP_NAV_GROUPS_LIST: NavGroup<AdminAppNavKey>[] = [
           { key: "sso_keycloak" },
           { key: "smtp_email" },
           { key: "simponi_pnbp" },
+          { key: "administrative_region" },
         ],
       },
     ],
