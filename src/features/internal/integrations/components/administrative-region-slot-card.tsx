@@ -28,7 +28,6 @@ export const AdministrativeRegionSlotCard = (
   const { theme } = useThemeStore();
 
   // States
-  const [layerName, setLayerName] = useState<string>(layer.layerName);
   const [attributeKey, setAttributeKey] = useState<string>(layer.attributeKey);
 
   // Refs
@@ -40,14 +39,14 @@ export const AdministrativeRegionSlotCard = (
     if (!file) return;
     event.target.value = "";
     await onUploadShp(layer.level, file, {
-      layerName: layerName.trim() || layer.layerName,
+      layerName: layer.layerName,
       attributeKey: attributeKey.trim() || layer.attributeKey,
     });
   };
 
   const handleSaveMeta = async () => {
     await onSaveMeta(layer.level, {
-      layerName: layerName.trim() || layer.layerName,
+      layerName: layer.layerName,
       attributeKey: attributeKey.trim() || layer.attributeKey,
     });
   };
@@ -73,7 +72,7 @@ export const AdministrativeRegionSlotCard = (
               </Badge>
             </HStack>
             <P fontSize={"sm"} color={"fg.muted"}>
-              {`Workspace: ${layer.workspace} | Store: ${layer.storeName}`}
+              {`Layer: ${layer.typeName}`}
             </P>
           </VStack>
 
@@ -127,15 +126,7 @@ export const AdministrativeRegionSlotCard = (
         </HStack>
 
         <HStack gap={"md"} align={"start"} wrap={"wrap"}>
-          <Field label={"Nama Layer (GeoServer)"} flex={1} minW={"220px"}>
-            <Input
-              value={layerName}
-              onChange={(e) => setLayerName(e.target.value)}
-              placeholder={"Contoh: BATAS_ADMIN_PROVINSI"}
-            />
-          </Field>
-
-          <Field label={"Kolom Atribut Nama"} flex={1} minW={"180px"}>
+          <Field label={"Kolom Atribut Nama"} flex={1} maxW={"320px"}>
             <Input
               value={attributeKey}
               onChange={(e) => setAttributeKey(e.target.value)}

@@ -40,31 +40,31 @@ export const DEFAULT_ACTIVE_IGT_BBOX: [number, number, number, number] = [
 
 export const ADMIN_BOUNDARY_WFS_CONFIG = {
   provinsi: {
-    typeName: "wilayah-administrasi-indonesia:BATAS_ADMIN_PROVINSI",
+    typeName: "administrative-region:provinces",
     wfsUrl:
       import.meta.env.VITE_WFS_ADMIN_PROVINCE_URL ||
-      "/api/proxy/wfs?layerId=wilayah-administrasi-indonesia:BATAS_ADMIN_PROVINSI",
+      "/api/proxy/wfs?layerId=administrative-region:provinces",
     attributeKey: "WADMPR",
   },
   kabupaten: {
-    typeName: "wilayah-administrasi-indonesia:BATAS_ADMIN_KOTAKAB",
+    typeName: "administrative-region:regencies",
     wfsUrl:
       import.meta.env.VITE_WFS_ADMIN_KABUPATEN_URL ||
-      "/api/proxy/wfs?layerId=wilayah-administrasi-indonesia:BATAS_ADMIN_KOTAKAB",
+      "/api/proxy/wfs?layerId=administrative-region:regencies",
     attributeKey: "WADMKK",
   },
   kecamatan: {
-    typeName: "wilayah-administrasi-indonesia:BATAS_ADMIN_KECAMATAN",
+    typeName: "administrative-region:districts",
     wfsUrl:
       import.meta.env.VITE_WFS_ADMIN_KECAMATAN_URL ||
-      "/api/proxy/wfs?layerId=wilayah-administrasi-indonesia:BATAS_ADMIN_KECAMATAN",
+      "/api/proxy/wfs?layerId=administrative-region:districts",
     attributeKey: "WADMKC",
   },
   kelurahan: {
-    typeName: "wilayah-administrasi-indonesia:BATAS_ADMIN_BIG_LEVEL_DESA",
+    typeName: "administrative-region:subdistricts",
     wfsUrl:
       import.meta.env.VITE_WFS_ADMIN_DESA_URL ||
-      "/api/proxy/wfs?layerId=wilayah-administrasi-indonesia:BATAS_ADMIN_BIG_LEVEL_DESA",
+      "/api/proxy/wfs?layerId=administrative-region:subdistricts",
     attributeKey: "NAMBOJ",
   },
 } as const;
