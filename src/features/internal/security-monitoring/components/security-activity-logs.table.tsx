@@ -5,6 +5,7 @@ import type {
   FormattedTableHeader,
 } from "@/design-system/components/data-display/types/data-view-table.type";
 import { DataViewFooter } from "@/design-system/components/data-display/ui/data-view-footer";
+import { DEFAULT_PAGE_SIZE_OPTIONS } from "@/design-system/components/data-display/ui/data-view-page-size";
 import { DataViewTable } from "@/design-system/components/data-display/ui/data-view-table";
 import { Skeleton } from "@/design-system/components/feedback/ui/skeleton";
 import { StateNoData } from "@/design-system/components/feedback/ui/state.no-data";
@@ -28,7 +29,7 @@ export const SecurityActivityLogsTable = () => {
   // States
   const [params, setParams] = useState<SecurityLogQueryParams>({
     page: 1,
-    limit: 15,
+    limit: DEFAULT_PAGE_SIZE_OPTIONS[0],
   });
 
   // Queries

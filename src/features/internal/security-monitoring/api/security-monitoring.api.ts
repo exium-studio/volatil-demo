@@ -38,7 +38,7 @@ export async function fetchSecurityUsersApi(
     method: "GET",
     params: {
       page: params.page ?? 1,
-      limit: params.limit ?? 10,
+      limit: params.limit ?? 20,
       riskLevel: params.riskLevel,
       standingStatus: params.standingStatus,
       search: params.search,
