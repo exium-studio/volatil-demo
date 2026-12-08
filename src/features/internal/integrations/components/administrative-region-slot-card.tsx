@@ -12,9 +12,11 @@ import { P } from "@/design-system/components/typography/ui/p";
 import { useThemeStore } from "@/design-system/stores/theme-store";
 import type { AdministrativeRegionSlotCardProps } from "@/features/internal/integrations/types/administrative-region.type";
 import {
+  FileArchiveIcon,
   RotateCcwIcon,
   SaveIcon,
   UploadIcon,
+  XIcon,
 } from "lucide-react";
 import { useRef, useState, type ChangeEvent } from "react";
 
@@ -29,26 +31,38 @@ export const AdministrativeRegionSlotCard = (
 
   // States
   const [attributeKey, setAttributeKey] = useState<string>(layer.attributeKey);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
   // Refs
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // Derived Values
+  const normalizedAttr = attributeKey.trim();
+  const isAttrChanged =
+    normalizedAttr.length > 0 && normalizedAttr !== layer.attributeKey;
+  const hasChanges = isAttrChanged || Boolean(selectedFile);
+
   // Handlers
-  const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
+  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0] ?? null;
     event.target.value = "";
-    await onUploadShp(layer.level, file, {
-      layerName: layer.layerName,
-      attributeKey: attributeKey.trim() || layer.attributeKey,
-    });
+    if (file) {
+      setSelectedFile(file);
+    }
   };
 
-  const handleSaveMeta = async () => {
-    await onSaveMeta(layer.level, {
+  const handleSave = async () => {
+    if (!hasChanges || isBusy) return;
+    const meta = {
       layerName: layer.layerName,
-      attributeKey: attributeKey.trim() || layer.attributeKey,
-    });
+      attributeKey: normalizedAttr || layer.attributeKey,
+    };
+    if (selectedFile) {
+      await onUploadShp(layer.level, selectedFile, meta);
+      setSelectedFile(null);
+    } else {
+      await onSaveMeta(layer.level, meta);
+    }
   };
 
   return (
@@ -76,74 +90,111 @@ export const AdministrativeRegionSlotCard = (
             </P>
           </VStack>
 
-          <HStack gap={"xs"}>
-            <input
-              ref={fileInputRef}
-              type={"file"}
-              accept={".zip,application/zip"}
-              style={{ display: "none" }}
-              onChange={(e) => {
-                void handleFileChange(e);
-              }}
-            />
+          {layer.isCustom && (
             <Button
               size={"sm"}
-              primary={true}
-              loading={isBusy}
-              onClick={() => fileInputRef.current?.click()}
-            >
-              <AppIcon icon={UploadIcon} />
-              {"Upload SHP (.zip)"}
-            </Button>
-
-            <Button
-              size={"sm"}
-              variant={"outline"}
+              variant={"ghost"}
+              colorPalette={"red"}
               disabled={isBusy}
               onClick={() => {
-                void handleSaveMeta();
+                void onReset(layer.level);
               }}
             >
-              <AppIcon icon={SaveIcon} />
-              {"Simpan"}
+              <AppIcon icon={RotateCcwIcon} />
+              {"Reset"}
             </Button>
-
-            {layer.isCustom && (
-              <Button
-                size={"sm"}
-                variant={"ghost"}
-                colorPalette={"red"}
-                disabled={isBusy}
-                onClick={() => {
-                  void onReset(layer.level);
-                }}
-              >
-                <AppIcon icon={RotateCcwIcon} />
-                {"Reset"}
-              </Button>
-            )}
-          </HStack>
+          )}
         </HStack>
 
-        <HStack gap={"md"} align={"start"} wrap={"wrap"}>
-          <Field label={"Kolom Atribut Nama"} flex={1} maxW={"320px"}>
+        <VStack align={"stretch"} gap={"md"} w={"full"}>
+          <Field label={"Kolom Atribut Nama"} w={"full"}>
             <Input
+              w={"full"}
               value={attributeKey}
               onChange={(e) => setAttributeKey(e.target.value)}
               placeholder={"Contoh: WADMPR"}
             />
           </Field>
-        </HStack>
 
-        {layer.fileName && (
-          <P fontSize={"xs"} color={"fg.subtle"}>
-            {`File terakhir: ${layer.fileName}${
-              layer.updatedAt
-                ? ` (${new Date(layer.updatedAt).toLocaleString("id-ID")})`
-                : ""
-            }`}
-          </P>
-        )}
+          <Field label={"File Shapefile (.zip)"} w={"full"}>
+            <input
+              ref={fileInputRef}
+              type={"file"}
+              accept={".zip,application/zip"}
+              style={{ display: "none" }}
+              onChange={handleFileChange}
+            />
+            <HStack
+              w={"full"}
+              p={"sm"}
+              borderWidth={"1px"}
+              borderStyle={"dashed"}
+              borderColor={"border.emphasized"}
+              rounded={theme.radii.component}
+              justify={"space-between"}
+              align={"center"}
+              gap={"sm"}
+              bg={"bg.subtle"}
+            >
+              <HStack gap={"sm"} align={"center"} minW={0} flex={1}>
+                <AppIcon icon={FileArchiveIcon} color={"fg.muted"} />
+                <P fontSize={"sm"} color={selectedFile ? "fg" : "fg.muted"} truncate={true}>
+                  {selectedFile
+                    ? selectedFile.name
+                    : layer.fileName
+                      ? `File terpasang: ${layer.fileName}`
+                      : "Belum ada file SHP (.zip) dipilih"}
+                </P>
+              </HStack>
+
+              <HStack gap={"xs"} flexShrink={0}>
+                {selectedFile && (
+                  <Button
+                    size={"xs"}
+                    variant={"ghost"}
+                    disabled={isBusy}
+                    onClick={() => setSelectedFile(null)}
+                  >
+                    <AppIcon icon={XIcon} />
+                    {"Batal"}
+                  </Button>
+                )}
+                <Button
+                  size={"xs"}
+                  variant={"outline"}
+                  disabled={isBusy}
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <AppIcon icon={UploadIcon} />
+                  {selectedFile ? "Ganti File" : "Pilih File (.zip)"}
+                </Button>
+              </HStack>
+            </HStack>
+          </Field>
+        </VStack>
+
+        <HStack justify={"space-between"} align={"center"} pt={"xs"}>
+          <Box>
+            {layer.updatedAt && (
+              <P fontSize={"xs"} color={"fg.subtle"}>
+                {`Terakhir diperbarui: ${new Date(layer.updatedAt).toLocaleString("id-ID")}`}
+              </P>
+            )}
+          </Box>
+
+          <Button
+            size={"sm"}
+            primary={true}
+            loading={isBusy}
+            disabled={!hasChanges || isBusy}
+            onClick={() => {
+              void handleSave();
+            }}
+          >
+            <AppIcon icon={SaveIcon} />
+            {"Simpan"}
+          </Button>
+        </HStack>
       </VStack>
     </Box>
   );
