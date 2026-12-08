@@ -278,6 +278,17 @@ export const useMapLayers = (
 
     const handleError = (e: { error?: Error }) => {
       const errMessage = e?.error?.message ?? "";
+      const errStatus = (e?.error as { status?: number } | undefined)?.status;
+      // Tile request rejected with 403 (domain not allowed to access spatial data)
+      if (errStatus === 403 || errMessage.includes("403")) {
+        toast.error("Akses Layer Ditolak", {
+          id: "map-layer-tile-forbidden-error",
+          description:
+            "Domain ini tidak diizinkan mengakses data spasial. Hubungi administrator untuk mendaftarkan domain.",
+          duplicateStrategy: "ignore",
+        });
+        return;
+      }
       // Only fire toast when a tile fails due to invalid image format/geoserver XML exception
       if (
         (errMessage.includes("Could not load image") &&
