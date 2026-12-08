@@ -2,6 +2,7 @@
 
 import { Alert } from "@/design-system/components/feedback/ui/alert";
 import { Skeleton } from "@/design-system/components/feedback/ui/skeleton";
+import { StateRetry } from "@/design-system/components/feedback/ui/state.retry";
 import { Container } from "@/design-system/components/layout/ui/container";
 import { VStack } from "@/design-system/components/layout/ui/flex-box";
 import { AppContentContainer } from "@/design-system/components/layout/ui/page-container";
@@ -40,7 +41,7 @@ export const InternalIntegrationsAdministrativeRegionPage = () => {
     useState<AdministrativeRegionLevel | null>(null);
 
   // Queries
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["internal", "integrations", "administrative-region"],
     queryFn: ({ signal }) => fetchAdministrativeRegionConfig(signal),
   });
@@ -181,13 +182,25 @@ export const InternalIntegrationsAdministrativeRegionPage = () => {
               </Alert.Content>
             </Alert.Root>
 
-            {isLoading || !config ? (
+            {isLoading ? (
               <VStack align={"stretch"} gap={"md"}>
                 <Skeleton h={"160px"} w={"full"} />
                 <Skeleton h={"160px"} w={"full"} />
                 <Skeleton h={"160px"} w={"full"} />
                 <Skeleton h={"160px"} w={"full"} />
               </VStack>
+            ) : isError || !config ? (
+              <StateRetry
+                title={"Gagal Memuat Konfigurasi Wilayah Administrasi"}
+                description={
+                  error instanceof Error
+                    ? error.message
+                    : "Terjadi kesalahan saat memuat konfigurasi dari server."
+                }
+                onRetry={() => {
+                  void refetch();
+                }}
+              />
             ) : (
               LEVEL_ORDER.map((level) => {
                 const layer = config.layers[level];
