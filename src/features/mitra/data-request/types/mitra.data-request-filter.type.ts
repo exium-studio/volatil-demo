@@ -24,6 +24,13 @@ export type FilterKelurahanParams = {
   kecamatanId?: string;
 };
 
+export type ResolvedAdminBoundaryConfig = {
+  provinsi: { typeName: string; wfsUrl: string; attributeKey: string };
+  kabupaten: { typeName: string; wfsUrl: string; attributeKey: string };
+  kecamatan: { typeName: string; wfsUrl: string; attributeKey: string };
+  kelurahan: { typeName: string; wfsUrl: string; attributeKey: string };
+};
+
 import type { FilterAdministrativeAreaValues } from "@/features/shared/types/filter.administrative-area.type";
 
 export type AdministrativeFilterState = {
