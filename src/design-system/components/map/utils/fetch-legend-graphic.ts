@@ -101,6 +101,11 @@ export const fetchLegendGraphic = async (
   });
 
   if (!response.ok) {
+    if (response.status === 502) {
+      throw new Error(
+        `Gagal memuat simbologi (${response.status} Bad Gateway). Kemungkinan layanan GeoServer sedang tidak tersedia, mengalami gangguan jaringan, atau server membatasi koneksi.`,
+      );
+    }
     throw new Error(
       `Gagal memuat simbologi GeoServer (${response.status} ${response.statusText})`,
     );

@@ -21,6 +21,7 @@ import type {
 } from "@/design-system/components/map/types/map.symbology.type";
 import { fetchLegendGraphic } from "@/design-system/components/map/utils/fetch-legend-graphic";
 import { Tooltip } from "@/design-system/components/overlay/ui/tooltip";
+import { toast } from "@/design-system/components/toast/core/toast.manager";
 import { Badge } from "@/design-system/components/typography/ui/badge";
 import { ClampedP } from "@/design-system/components/typography/ui/p";
 import { useThemeStore } from "@/design-system/stores/theme-store";
@@ -29,7 +30,7 @@ import { queryKeys } from "@/shared/libs/tanstack-query/query.keys";
 import { getUserSession } from "@/shared/utils/user/user-session.utils";
 import { useQuery } from "@tanstack/react-query";
 import { EyeOffIcon, Grid2X2Icon, Layers2Icon, XIcon } from "lucide-react";
-import { memo, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 
 export const MapSymbologyPanel = memo((props: MapSymbologyPanelProps) => {
   // Props
@@ -256,6 +257,18 @@ export const LayerSymbologyContent = memo(
       queryFn: ({ signal }) => fetchLegendGraphic({ layer, signal }),
       staleTime: 1000 * 60 * 15,
     });
+
+    // Side Effects
+    useEffect(() => {
+      if (isError && error) {
+        toast.error("Gagal Memuat Simbologi Layer", {
+          description:
+            error instanceof Error
+              ? error.message
+              : "Tidak dapat memuat aturan SLD dari GeoServer.",
+        });
+      }
+    }, [isError, error]);
 
     if (isLoading) {
       return (
