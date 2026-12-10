@@ -5,9 +5,10 @@ import type { OutlineContourPerspectiveProps } from "@/design-system/components/
 import { Box } from "@/design-system/components/layout/ui/box";
 import { useColorMode } from "@/design-system/hooks/use-color-mode";
 import { useThemeStore } from "@/design-system/stores/theme-store";
+import { PATH_CONFIG } from "@/shared/constants/paths";
 import { useMemo } from "react";
 
-const SVG_URL = "/assets/svgs/decorative/outline-contour-perspective.svg";
+const SVG_URL = `${PATH_CONFIG.svgs}/assets/svgs/decorative/outline-contour-perspective.svg`;
 
 export const OutlineContourPerspective = (
   props: OutlineContourPerspectiveProps,
