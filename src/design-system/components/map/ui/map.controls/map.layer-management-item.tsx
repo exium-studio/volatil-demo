@@ -274,6 +274,7 @@ function MapLayerManagementItemComponent<
                     size={"xs"}
                     variant={"ghost"}
                     aria-label={"Atur Opasitas"}
+                    disabled={!isEnabled}
                     onClick={(e) => e.stopPropagation()}
                   >
                     <AppIcon icon={SquareDashedIcon} />
@@ -320,6 +321,7 @@ function MapLayerManagementItemComponent<
                 size={"xs"}
                 variant={"ghost"}
                 aria-label={"Zoom ke Layer"}
+                disabled={!isEnabled}
                 onClick={handleFlyTo}
               >
                 <AppIcon icon={FocusIcon} />
@@ -338,6 +340,7 @@ function MapLayerManagementItemComponent<
                   size={"xs"}
                   variant={"ghost"}
                   aria-label={"Simbologi"}
+                  disabled={!isEnabled}
                   onClick={handleToggleSymbology}
                 >
                   <AppIcon
@@ -352,7 +355,7 @@ function MapLayerManagementItemComponent<
       </VStack>
 
       {showSymbology && (
-        <Collapsible.Root opened={isSymbologyOpen}>
+        <Collapsible.Root opened={isEnabled && isSymbologyOpen}>
           <Collapsible.Content mt={"xs"}>
             <VStack
               gap={"xs"}
