@@ -21,16 +21,28 @@ export const InternalSecurityMonitoringPage = () => {
   const [activeTab, setActiveTab] = useState<string>("users");
 
   return (
-    <AppContentContainer h={"auto"}>
-      <VStack gap={"md"} w={"full"} align={"stretch"}>
+    <AppContentContainer>
+      <VStack flex={1} gap={"md"} w={"full"} align={"stretch"}>
         {/* Metrik Ringkasan Keamanan */}
         <SecurityOverviewStatsCards />
 
         {/* Tab Peringkat Risiko User & Log Aktivitas Layanan Peta dalam Container rapi */}
-        <Container.Root flex={1} withContext={true} position={"relative"}>
-          <Container.Body overflow={"clip"}>
+        <Container.Root
+          flex={1}
+          display={"flex"}
+          flexDir={"column"}
+          withContext={true}
+          position={"relative"}
+        >
+          <Container.Body
+            flex={1}
+            display={"flex"}
+            flexDir={"column"}
+            overflow={"clip"}
+          >
             <Tabs.Root
               value={activeTab}
+              flex={1}
               w={"full"}
               display={"flex"}
               flexDir={"column"}
@@ -68,11 +80,25 @@ export const InternalSecurityMonitoringPage = () => {
 
               <Separator borderColor={"bg.canvas"} />
 
-              <Tabs.Content value={"users"} p={0} m={0}>
+              <Tabs.Content
+                value={"users"}
+                flex={1}
+                display={"flex"}
+                flexDir={"column"}
+                p={0}
+                m={0}
+              >
                 <SecurityUsersTable />
               </Tabs.Content>
 
-              <Tabs.Content value={"logs"} p={0} m={0}>
+              <Tabs.Content
+                value={"logs"}
+                flex={1}
+                display={"flex"}
+                flexDir={"column"}
+                p={0}
+                m={0}
+              >
                 <SecurityActivityLogsTable />
               </Tabs.Content>
             </Tabs.Root>
