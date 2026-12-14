@@ -11,11 +11,20 @@ export type MitraHomeDataAvailabilityResponse = {
   kawasan: number;
 };
 
+export type MitraDataAvailabilityFilter = "all" | "bidang" | "kawasan";
+
 export type MitraHomeDataAvailabilityStatItem = {
+  filter: MitraDataAvailabilityFilter;
   icon: LucideIcon;
   label: string;
   value: number;
   suffix: string;
   description: string;
   colorPalette: string;
+};
+
+export type MitraDataAvailabilityModalProps = {
+  filter: MitraDataAvailabilityFilter | null;
+  isOpen: boolean;
+  onClose: () => void;
 };

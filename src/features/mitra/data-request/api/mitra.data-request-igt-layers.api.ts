@@ -74,6 +74,7 @@ export async function getIgtLayers(
         ),
         zIndex: raw.zIndex ?? 1,
         minZoom: raw.minZoom ?? raw.minzoom ?? 12,
+        attributes: Array.isArray(raw.attributes) ? raw.attributes : undefined,
         wms: raw.wms
           ? {
               ...raw.wms,

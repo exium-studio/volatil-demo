@@ -113,6 +113,12 @@ export type IgtLayerWmsConfig = {
 };
 
 /** Centralized IGT Layer Item containing metadata, WFS query config, and WMS render config */
+export type IgtLayerAttributeItem = {
+  name: string;
+  label?: string;
+  type?: string;
+};
+
 export type IgtLayerItem = {
   id: string;
   workspaceName?: string;
@@ -126,6 +132,7 @@ export type IgtLayerItem = {
   defaultVisible: boolean;
   zIndex: number;
   minZoom?: number;
+  attributes?: IgtLayerAttributeItem[];
   wfs: IgtLayerWfsConfig;
   wms: IgtLayerWmsConfig;
 };
