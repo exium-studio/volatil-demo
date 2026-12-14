@@ -8,6 +8,7 @@
     "node": ">=20.0.0"
   },
   "scripts": {
+    "prodbuild": "npx vite build --base=/jasaaksesigt/",
     "dev": "vite --port 5174",
     "preview": "vite preview",
     "build": "pnpm run i18n:compile && vite build",
