@@ -83,20 +83,20 @@ export const MitraHomeDataAvailabilityModal = (
     >
       <Modal.Content>
         <Modal.Header>
-          <HStack gap={"xs"} align={"center"} minW={0} flex={1}>
-            {selectedLayer && (
-              <Button
-                variant={"ghost"}
-                size={"xs"}
-                onClick={() => {
-                  setSelectedLayer(null);
-                }}
-              >
-                <AppIcon icon={ArrowLeftIcon} />
-              </Button>
-            )}
-            <Modal.Title truncate={true}>{modalTitle}</Modal.Title>
-          </HStack>
+          <Modal.Title truncate={true}>{modalTitle}</Modal.Title>
+
+          {selectedLayer && (
+            <Button
+              variant={"ghost"}
+              size={"xs"}
+              onClick={() => {
+                setSelectedLayer(null);
+              }}
+            >
+              <AppIcon icon={ArrowLeftIcon} />
+            </Button>
+          )}
+
           <Modal.CloseButton />
         </Modal.Header>
 
