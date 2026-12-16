@@ -373,7 +373,9 @@ function MapLayerManagementItemComponent<
                 </P>
               </HStack>
 
-              <LayerSymbologyContent layer={layer as unknown as IgtLayerItem} />
+              {isEnabled && isSymbologyOpen && (
+                <LayerSymbologyContent layer={layer as unknown as IgtLayerItem} />
+              )}
             </VStack>
           </Collapsible.Content>
         </Collapsible.Root>

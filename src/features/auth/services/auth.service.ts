@@ -69,6 +69,16 @@ export const authService = {
         return response.data.user;
       }
 
+      if (
+        "mfaRequired" in response.data ||
+        "requiresTotpSetup" in response.data
+      ) {
+        throw new ApiError(
+          "Akun internal harus masuk melalui halaman login internal.",
+          403,
+        );
+      }
+
       throw new ApiError("Respon login tidak valid", 400);
     } catch (error) {
       if (error instanceof ApiError) {

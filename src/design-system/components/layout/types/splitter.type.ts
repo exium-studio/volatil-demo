@@ -20,7 +20,10 @@ export type SplitterLayoutChangedMeta = LayoutChangedMeta;
 export type SplitterTriggerVariant = "default" | "plain";
 export type SplitterMode = "free" | "snappy";
 
-export type SplitterRootProps = Omit<HTMLChakraProps<"div">, "onResize" | "direction" | "defaultValue" | "id" | "defaultLayout"> &
+export type SplitterRootProps = Omit<
+  HTMLChakraProps<"div">,
+  "onResize" | "direction" | "defaultValue" | "id" | "defaultLayout"
+> &
   Omit<GroupProps, "orientation" | "id" | "defaultLayout"> & {
     id?: string;
     orientation?: SplitterOrientation;
@@ -33,7 +36,10 @@ export type SplitterRootProps = Omit<HTMLChakraProps<"div">, "onResize" | "direc
     onLayout?: (layout: number[]) => void;
   };
 
-export type SplitterPanelProps = Omit<HTMLChakraProps<"div">, "id" | "defaultValue" | "onResize"> &
+export type SplitterPanelProps = Omit<
+  HTMLChakraProps<"div">,
+  "id" | "defaultValue" | "onResize"
+> &
   Omit<PanelProps, "id"> & {
     id?: string;
     domId?: string;
@@ -74,7 +80,10 @@ export type SplitterContextValue = {
   snapPrev: () => void;
   snapToStep: (step: 0 | 1 | 2) => void;
   activeSnapIndex: 0 | 1 | 2;
-  registerPanelMinSize: (panelId: string, minSize: number | string | undefined) => void;
+  registerPanelMinSize: (
+    panelId: string,
+    minSize: number | string | undefined,
+  ) => void;
   handleTriggerPointerDown: (e: React.PointerEvent<HTMLDivElement>) => void;
   handleTriggerPointerMove: (e: React.PointerEvent<HTMLDivElement>) => void;
   handleTriggerPointerUp: (e: React.PointerEvent<HTMLDivElement>) => void;

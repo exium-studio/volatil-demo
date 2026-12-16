@@ -14,7 +14,7 @@ import type {
 import { Tooltip } from "@/design-system/components/overlay/ui/tooltip";
 import { t } from "@/shared/libs/i18n";
 import { Box, chakra } from "@chakra-ui/react";
-import { GripHorizontal, GripVertical } from "lucide-react";
+import { GripHorizontalIcon, GripVerticalIcon } from "lucide-react";
 import {
   createContext,
   forwardRef,
@@ -67,10 +67,6 @@ const parseMinSizeToPixels = (
 ): number => {
   if (value === undefined || value === null) return defaultValue;
   if (typeof value === "number") {
-    // If <= 1 and > 0, treat as percentage fraction; if <= 100 and no px, check if it's px or percent.
-    // By convention in minSize (e.g. minSizeA = 100), if >= 10 it's usually px or percent.
-    // However, the prompt says "Contoh nilai: A = 100px, B = 0", so number 100 is px, string "100px" is px.
-    // If containerSize is available, we return absolute pixels:
     return value;
   }
   const str = String(value).trim();
@@ -147,9 +143,6 @@ const SplitterRoot = forwardRef<SplitterGroupHandle, SplitterRootProps>(
       const layout = group?.getLayout() ?? {};
       const panelIds = Object.keys(layout);
 
-      // In 2-panel or multi-panel snap logic:
-      // Primary panel (A) is panelIds[0] (or panelIds[1] in vertical mobile)
-      // Secondary panel (B) is opposite
       const idA = isVertical ? panelIds[1] : panelIds[0];
       const idB = isVertical ? panelIds[0] : panelIds[1];
 
@@ -159,20 +152,14 @@ const SplitterRoot = forwardRef<SplitterGroupHandle, SplitterRootProps>(
       const minAPx = parseMinSizeToPixels(minAVal, totalPx, 0);
       const minBPx = parseMinSizeToPixels(minBVal, totalPx, 0);
 
-      // Percentage bounds:
-      // minPctA: min size of A in percentage
       const minPctA = Math.max(0, Math.min(100, (minAPx / totalPx) * 100));
-      // maxPctA: max size of A in percentage = 100 - minBPx
       const maxPctA = Math.max(
         minPctA,
         Math.min(100, ((totalPx - minBPx) / totalPx) * 100),
       );
 
-      // S0: A minimal
       const s0 = minPctA;
-      // S1: 50% clamped between minPctA and maxPctA
       const s1 = Math.max(minPctA, Math.min(maxPctA, 50));
-      // S2: A full (total - min B)
       const s2 = maxPctA;
 
       return { s0, s1, s2, minPctA, maxPctA };
@@ -187,8 +174,6 @@ const SplitterRoot = forwardRef<SplitterGroupHandle, SplitterRootProps>(
         const panelIds = Object.keys(currentLayout);
         if (panelIds.length < 2) return;
 
-        // In vertical mobile: panelIds[0] is B (spacer), panelIds[1] is A (content)
-        // In horizontal desktop: panelIds[0] is A (content), panelIds[1] is B (spacer)
         const id0 = panelIds[0];
         const id1 = panelIds[1];
         if (!id0 || !id1) return;
@@ -200,7 +185,6 @@ const SplitterRoot = forwardRef<SplitterGroupHandle, SplitterRootProps>(
         const deltaA = targetSizeA - startA;
 
         if (Math.abs(deltaA) < 0.1) {
-          // Already there
           const finalLayout: Record<string, number> = isVertical
             ? { [id0]: 100 - targetSizeA, [id1]: targetSizeA }
             : { [id0]: targetSizeA, [id1]: 100 - targetSizeA };
@@ -216,12 +200,11 @@ const SplitterRoot = forwardRef<SplitterGroupHandle, SplitterRootProps>(
         }
 
         const startTime = performance.now();
-        const duration = 200; // 200ms per requirement
+        const duration = 200;
 
         const step = (now: number) => {
           const elapsed = now - startTime;
           const progress = Math.min(1, elapsed / duration);
-          // Ease-out cubic
           const easeProgress = 1 - Math.pow(1 - progress, 3);
           const nextA = startA + deltaA * easeProgress;
 
@@ -257,14 +240,12 @@ const SplitterRoot = forwardRef<SplitterGroupHandle, SplitterRootProps>(
     );
 
     const snapNext = useCallback(() => {
-      // Swipe that expands A steps up: S0 -> S1, S1 -> S2. At S2, do nothing.
       const current = snapIndexRef.current;
       if (current === 0) snapToStep(1);
       else if (current === 1) snapToStep(2);
     }, [snapToStep]);
 
     const snapPrev = useCallback(() => {
-      // Swipe that shrinks A steps down: S2 -> S1, S1 -> S0. At S0, do nothing.
       const current = snapIndexRef.current;
       if (current === 2) snapToStep(1);
       else if (current === 1) snapToStep(0);
@@ -279,7 +260,7 @@ const SplitterRoot = forwardRef<SplitterGroupHandle, SplitterRootProps>(
       };
     }, []);
 
-    // Pointer gesture handling for Snappy Trigger (interactive tracking like Google Maps drawer)
+    // Pointer gesture handling for Snappy Trigger
     const dragStartRef = useRef<{
       x: number;
       y: number;
@@ -374,13 +355,12 @@ const SplitterRoot = forwardRef<SplitterGroupHandle, SplitterRootProps>(
         const deltaY = e.clientY - start.y;
         const deltaTime = performance.now() - start.time;
 
-        const deltaPx = isVertical ? -deltaY : deltaX; // positive = expanding A
+        const deltaPx = isVertical ? -deltaY : deltaX;
         const absDelta = Math.abs(deltaPx);
-        const velocity = absDelta / Math.max(1, deltaTime); // px/ms
+        const velocity = absDelta / Math.max(1, deltaTime);
 
         const { s0, s1, s2 } = calculateSnapPoints();
 
-        // 1. If fast flick (velocity >= 0.3 px/ms)
         if (velocity >= 0.3 && absDelta >= 20) {
           if (deltaPx > 0) {
             snapNext();
@@ -390,17 +370,11 @@ const SplitterRoot = forwardRef<SplitterGroupHandle, SplitterRootProps>(
           return;
         }
 
-        // 2. If short tap/click on trigger without substantial drag (< 10px), cycle snap step:
-        // S1 (50%) -> S2 (full) -> S0 (min) -> S1 (50%)
         if (absDelta < 10) {
-          const currentSnap = snapIndexRef.current;
-          const nextStep: 0 | 1 | 2 =
-            currentSnap === 1 ? 2 : currentSnap === 2 ? 0 : 1;
-          snapToStep(nextStep);
+          snapToStep(snapIndexRef.current);
           return;
         }
 
-        // 3. Otherwise snap to nearest snap point based on current dragged position
         const group = internalGroupRef.current;
         const currentLayout = group?.getLayout() ?? {};
         const panelIds = Object.keys(currentLayout);
@@ -706,22 +680,24 @@ const SplitterResizeTrigger = forwardRef<
         justifyContent={"center"}
         pos={"relative"}
         zIndex={10}
+        my={isVertical ? "-4px" : undefined}
+        mx={isVertical ? undefined : "-4px"}
         cursor={isVertical ? "row-resize" : "col-resize"}
         outline={"none"}
         border={"none"}
-        bg={isPlain ? "transparent" : "border.subtle"}
+        bg={"transparent"}
         style={{
           touchAction: "none",
           userSelect: "none",
           WebkitUserSelect: "none",
         }}
         css={{
-          "&:hover [data-part='highlight-bar'], &[data-separator='hover'] [data-part='highlight-bar'], &[data-separator='active'] [data-part='highlight-bar']":
+          "&:hover [data-part='line'], &[data-separator='hover'] [data-part='line'], &[data-separator='active'] [data-part='line']":
             {
               backgroundColor:
                 isPlain || transparentTrigger
                   ? "transparent"
-                  : "var(--chakra-colors-border-subtle)",
+                  : "var(--chakra-colors-border-emphasized)",
             },
           "&:hover [data-part='indicator'], &[data-separator='hover'] [data-part='indicator'], &[data-separator='active'] [data-part='indicator']":
             {
@@ -738,19 +714,29 @@ const SplitterResizeTrigger = forwardRef<
         }}
         {...restProps}
       >
-        {/* Hover highlight bar - 8px width/height hit target */}
+        {/* Thin visual line in the center of the 8px transparent hit area */}
         <Box
-          data-part={"highlight-bar"}
+          data-part={"line"}
           pos={"absolute"}
-          top={isVertical ? "-3.5px" : 0}
-          bottom={isVertical ? "-3.5px" : 0}
-          left={isVertical ? 0 : "-3.5px"}
-          right={isVertical ? 0 : "-3.5px"}
-          zIndex={0}
+          w={isVertical ? "full" : "1px"}
+          h={isVertical ? "1px" : "full"}
+          left={isVertical ? 0 : "50%"}
+          top={isVertical ? "50%" : 0}
+          transform={isVertical ? "translateY(-50%)" : "translateX(-50%)"}
+          bg={isPlain || transparentTrigger ? "transparent" : "border.subtle"}
           pointerEvents={"none"}
           transition={"background 150ms ease"}
           _groupHover={{
-            bg: isPlain || transparentTrigger ? "transparent" : "border.subtle",
+            bg:
+              isPlain || transparentTrigger
+                ? "transparent"
+                : "border.emphasized",
+          }}
+          _groupActive={{
+            bg:
+              isPlain || transparentTrigger
+                ? "transparent"
+                : "border.emphasized",
           }}
         />
         {children ?? (
@@ -784,7 +770,7 @@ const SplitterResizeTrigger = forwardRef<
             }}
           >
             <AppIcon
-              icon={isVertical ? GripHorizontal : GripVertical}
+              icon={isVertical ? GripHorizontalIcon : GripVerticalIcon}
               size={"xs"}
               color={"fg.subtle"}
             />
