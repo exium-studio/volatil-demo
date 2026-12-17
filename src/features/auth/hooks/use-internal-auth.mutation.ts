@@ -94,7 +94,9 @@ export const useInternalTotpVerifyMutation = () => {
         predicate: (query) => query.queryKey[0] !== "auth",
       });
       useMapLayerStore.getState().resetLayers();
-      void navigate({ to: "/internal/welcome" });
+      void navigate({
+        to: user.role === "mitra" ? "/mitra/welcome" : "/internal/welcome",
+      });
     },
     onError: (error) => {
       toastHandlers.onError(error);
@@ -153,7 +155,9 @@ export const useInternalTotpConfirmMutation = () => {
         predicate: (query) => query.queryKey[0] !== "auth",
       });
       useMapLayerStore.getState().resetLayers();
-      void navigate({ to: "/internal/welcome" });
+      void navigate({
+        to: user.role === "mitra" ? "/mitra/welcome" : "/internal/welcome",
+      });
     },
     onError: (error) => {
       toastHandlers.onError(error);

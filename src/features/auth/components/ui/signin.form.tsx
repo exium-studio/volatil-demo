@@ -22,7 +22,6 @@ import {
   useInternalSigninStep1Mutation,
   useInternalTotpSetupMutation,
 } from "@/features/auth/hooks/use-internal-auth.mutation";
-import { useSigninMutation } from "@/features/auth/hooks/use-signin.mutation";
 import { useSsoSigninMutation } from "@/features/auth/hooks/use-sso-signin.mutation";
 import { usePublicSsoStatusQuery } from "@/features/auth/hooks/use-sso-status.query";
 import {
@@ -50,9 +49,20 @@ import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
 export const MitraSignin = (props: StackProps) => {
+  // States
+  const [authState, setAuthState] = useState<InternalAuthState>({
+    screen: "login",
+    mfaToken: null,
+    mfaTokenExpiresIn: 300,
+    setupData: null,
+    email: "",
+  });
+
   // Hooks
+  const navigate = useNavigate();
   const { user, isAuthenticated } = useAuthSession();
-  const signinMutation = useSigninMutation();
+  const step1Mutation = useInternalSigninStep1Mutation();
+  const setupMutation = useInternalTotpSetupMutation();
   const ssoSigninMutation = useSsoSigninMutation("mitra");
   const { data: ssoStatus, isLoading: isSsoStatusLoading, isError: isSsoError } =
     usePublicSsoStatusQuery();
@@ -81,10 +91,55 @@ export const MitraSignin = (props: StackProps) => {
 
   // Handlers
   const handleLogin = (values: SigninFormValues) => {
-    signinMutation.mutate({
-      email: values.email,
-      password: values.password,
-      role: "mitra",
+    step1Mutation.mutate(
+      {
+        email: values.email,
+        password: values.password,
+        role: "mitra",
+      },
+      {
+        onSuccess: (data) => {
+          if ("mfaRequired" in data && data.mfaRequired) {
+            setAuthState({
+              screen: "totp-verify",
+              mfaToken: data.mfaToken,
+              mfaTokenExpiresIn: data.mfaTokenExpiresIn || 300,
+              setupData: null,
+              email: values.email,
+            });
+            return;
+          }
+
+          if ("requiresTotpSetup" in data && data.requiresTotpSetup) {
+            setupMutation.mutate(data.mfaToken, {
+              onSuccess: (setupData) => {
+                setAuthState({
+                  screen: "totp-setup-qr",
+                  mfaToken: data.mfaToken,
+                  mfaTokenExpiresIn: data.mfaTokenExpiresIn || 300,
+                  setupData,
+                  email: values.email,
+                });
+              },
+            });
+            return;
+          }
+
+          if ("accessToken" in data && data.accessToken) {
+            void navigate({ to: "/mitra/welcome" });
+          }
+        },
+      },
+    );
+  };
+
+  const handleBackToLogin = () => {
+    setAuthState({
+      screen: "login",
+      mfaToken: null,
+      mfaTokenExpiresIn: 300,
+      setupData: null,
+      email: "",
     });
   };
 
@@ -106,6 +161,30 @@ export const MitraSignin = (props: StackProps) => {
 
         <UserSessionActions user={user} />
       </VStack>
+    );
+  }
+
+  if (authState.screen === "totp-verify" && authState.mfaToken) {
+    return (
+      <TotpVerifyStep
+        email={authState.email}
+        mfaToken={authState.mfaToken}
+        onSuccess={() => {}}
+        onBackToLogin={handleBackToLogin}
+        {...props}
+      />
+    );
+  }
+
+  if (authState.screen === "totp-setup-qr" && authState.mfaToken) {
+    return (
+      <TotpSetupStep
+        mfaToken={authState.mfaToken}
+        setupData={authState.setupData}
+        onSuccess={() => {}}
+        onBackToLogin={handleBackToLogin}
+        {...props}
+      />
     );
   }
 
@@ -202,7 +281,7 @@ export const MitraSignin = (props: StackProps) => {
               variant={"outline"}
               type={"submit"}
               w={"full"}
-              loading={signinMutation.isPending}
+              loading={step1Mutation.isPending || setupMutation.isPending}
             >
               {"Masuk dengan Kredensial (Dev Mode)"}
             </Button>
@@ -330,7 +409,12 @@ export const InternalSignin = (props: StackProps) => {
           }
 
           if ("accessToken" in data && data.accessToken) {
-            void navigate({ to: "/internal/welcome" });
+            void navigate({
+              to:
+                data.user?.role === "mitra"
+                  ? "/mitra/welcome"
+                  : "/internal/welcome",
+            });
           }
         },
       },

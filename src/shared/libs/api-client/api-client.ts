@@ -101,19 +101,19 @@ export const apiClient = {
           errorCode === "AUTH_EXPIRED" ||
           (!isAuthLoginEndpoint && (response.status === 401 || response.status === 403));
 
-        if (isAuthExpired) {
+        if (isAuthExpired && !isAuthLoginEndpoint) {
           if (typeof window !== "undefined") {
+            localStorage.removeItem("auth_token");
+            localStorage.removeItem("user");
+            sessionStorage.removeItem("user");
+            sessionStorage.removeItem("keycloakIdToken");
+
             const currentPath =
               window.location.pathname.replace(/\/$/, "") || "/";
             const isSigninRoute =
               currentPath === "/" || currentPath === "/admin";
 
-            if (!isSigninRoute && !isAuthLoginEndpoint) {
-              localStorage.removeItem("auth_token");
-              localStorage.removeItem("user");
-              sessionStorage.removeItem("user");
-              sessionStorage.removeItem("keycloakIdToken");
-
+            if (!isSigninRoute) {
               const toastTitle =
                 response.status === 403
                   ? t["error.forbidden"]()
