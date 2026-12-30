@@ -125,6 +125,30 @@ export const fetchFilterOptionsTemaApi = async (
 };
 
 /**
+ * Wraps fetchWfs for administrative boundaries to surface a user-friendly
+ * message when the admin region layer has not been configured yet (404).
+ */
+const fetchAdminWfs: typeof fetchWfs = async (params) => {
+  try {
+    return await fetchWfs(params);
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
+    const status = (error as { status?: number } | undefined)?.status;
+    if (
+      status === 404 ||
+      message.includes("404") ||
+      message.includes("tidak ditemukan di database backend")
+    ) {
+      throw new Error(
+        "Data wilayah administrasi belum tersedia. Silakan hubungi administrator.",
+        { cause: error },
+      );
+    }
+    throw error;
+  }
+};
+
+/**
  * Fetches unique Provinsi options directly from GeoServer WFS BATAS_ADMIN_PROVINSI layer.
  */
 export const fetchFilterOptionsProvinsiApi = async (
@@ -132,7 +156,7 @@ export const fetchFilterOptionsProvinsiApi = async (
 ): Promise<FilterOptionsResponse> => {
   const adminConfig = await getDynamicAdminBoundaryConfig(signal);
   const config = adminConfig.provinsi;
-  const res = await fetchWfs({
+  const res = await fetchAdminWfs({
     typeName: config.typeName,
     wfsUrl: config.wfsUrl,
     version: "2.0.0",
@@ -182,7 +206,7 @@ export const fetchFilterOptionsKabupatenApi = async (
   const cleanProv = escapeCql(params.provinsiId);
   const cqlFilter = cleanProv ? `${provKey} ILIKE '${cleanProv}'` : undefined;
 
-  const res = await fetchWfs({
+  const res = await fetchAdminWfs({
     typeName: config.typeName,
     wfsUrl: config.wfsUrl,
     version: "2.0.0",
@@ -246,7 +270,7 @@ export const fetchFilterOptionsKecamatanApi = async (
 
   const cqlFilter = clauses.length > 0 ? clauses.join(" AND ") : undefined;
 
-  const res = await fetchWfs({
+  const res = await fetchAdminWfs({
     typeName: config.typeName,
     wfsUrl: config.wfsUrl,
     version: "2.0.0",
@@ -308,7 +332,7 @@ export const fetchFilterOptionsKelurahanApi = async (
     strictClauses.push(`${kecKey} ILIKE '${cleanKec}'`);
   }
 
-  let res = await fetchWfs({
+  let res = await fetchAdminWfs({
     typeName: config.typeName,
     wfsUrl: config.wfsUrl,
     version: "2.0.0",
@@ -323,7 +347,7 @@ export const fetchFilterOptionsKelurahanApi = async (
       "Strict Kelurahan WFS query failed, retrying with relaxed filter:",
       err,
     );
-    return fetchWfs({
+    return fetchAdminWfs({
       typeName: config.typeName,
       wfsUrl: config.wfsUrl,
       version: "2.0.0",
@@ -337,7 +361,7 @@ export const fetchFilterOptionsKelurahanApi = async (
   // Strategy 2: If strict query returned 0 features, try filtering purely by Kecamatan
   if (res.features.length === 0 && (params.provinsiId || params.kabupatenId)) {
     try {
-      const relaxedRes = await fetchWfs({
+      const relaxedRes = await fetchAdminWfs({
         typeName: config.typeName,
         wfsUrl: config.wfsUrl,
         version: "2.0.0",
