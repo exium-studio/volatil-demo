@@ -8,6 +8,7 @@ import type {
 } from "@/design-system/components/data-display/types/data-view-table.type";
 import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/types/data-view.type";
 import { DataViewTable } from "@/design-system/components/data-display/ui/data-view-table";
+import { Collapsible } from "@/design-system/components/disclosure/ui/collapsible";
 import { Skeleton } from "@/design-system/components/feedback/ui/skeleton";
 import { StateNoData } from "@/design-system/components/feedback/ui/state.no-data";
 import { StateRetry } from "@/design-system/components/feedback/ui/state.retry";
@@ -58,6 +59,8 @@ import { useNavigate, useParams } from "@tanstack/react-router";
 import * as turf from "@turf/turf";
 import type GeoJSON from "geojson";
 import {
+  ChevronDownIcon,
+  ChevronUpIcon,
   ClockPlusIcon,
   DatabaseIcon,
   Edit3Icon,
@@ -66,10 +69,22 @@ import {
   FileCheckIcon,
   FileTextIcon,
   FocusIcon,
+  InfoIcon,
   TablePropertiesIcon,
 } from "lucide-react";
 import type maplibregl from "maplibre-gl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+
+const hasWorkspaceLayerVolume = (item: MyDataItem): boolean => {
+  const basis = item.spatialBasis ?? item.igtBasis;
+  if (basis === "bidang") {
+    return (item.featuresCount ?? 0) > 0;
+  }
+  if (basis === "kawasan") {
+    return (item.areaHa ?? 0) > 0;
+  }
+  return (item.featuresCount ?? 0) > 0 || (item.areaHa ?? 0) > 0;
+};
 
 const WORKSPACE_AOI_SOURCE_ID = "workspace-detail-aoi-source";
 const WORKSPACE_AOI_FILL_ID = "workspace-detail-aoi-fill";
@@ -208,6 +223,8 @@ export const MitraMyDataWorkspaceDetailPage = () => {
 
   // States
   const [isAoiVisible, setIsAoiVisible] = useState(false);
+  const [isZeroVolumeCollapsed, setIsZeroVolumeCollapsed] =
+    useState<boolean>(true);
 
   // Effects — Intercept non-ready or expired workspace, notify user and redirect
   useEffect(() => {
@@ -570,83 +587,91 @@ export const MitraMyDataWorkspaceDetailPage = () => {
       { th: "Tampilkan di Peta", sortable: false, align: "center" },
     ];
 
-    const items: FormattedListItem<MyDataItem>[] = layers.map(
-      (item: MyDataItem) => {
-        const layerDisplayName =
-          item.label || item.title || item.id.replace(/_/g, " ");
-        const isVisibleOnMap = Boolean(enabledLayerIds[item.id]);
+    const mapLayerToItem = (
+      item: MyDataItem,
+    ): FormattedListItem<MyDataItem> => {
+      const layerDisplayName =
+        item.label || item.title || item.id.replace(/_/g, " ");
+      const isVisibleOnMap = Boolean(enabledLayerIds[item.id]);
 
-        const basis = item.spatialBasis ?? item.igtBasis;
-        const isKawasan = basis === "kawasan";
-        const isBidang = basis === "bidang";
+      const basis = item.spatialBasis ?? item.igtBasis;
+      const isKawasan = basis === "kawasan";
+      const isBidang = basis === "bidang";
 
-        let quantityLabel = "-";
-        if (isBidang && (item.featuresCount ?? 0) > 0) {
-          quantityLabel = `${formatNumber(item.featuresCount ?? 0)} bidang`;
-        } else if (isKawasan && (item.areaHa ?? 0) > 0) {
-          quantityLabel = `${formatNumber(item.areaHa ?? 0, { maximumFractionDigits: 2 })} ha`;
-        } else if ((item.featuresCount ?? 0) > 0) {
-          quantityLabel = `${formatNumber(item.featuresCount ?? 0)} fitur`;
-        } else if ((item.areaHa ?? 0) > 0) {
-          quantityLabel = `${formatNumber(item.areaHa ?? 0, { maximumFractionDigits: 2 })} ha`;
-        }
+      let quantityLabel = isBidang ? "0 bidang" : isKawasan ? "0 ha" : "-";
+      if (isBidang && (item.featuresCount ?? 0) > 0) {
+        quantityLabel = `${formatNumber(item.featuresCount ?? 0)} bidang`;
+      } else if (isKawasan && (item.areaHa ?? 0) > 0) {
+        quantityLabel = `${formatNumber(item.areaHa ?? 0, { maximumFractionDigits: 2 })} ha`;
+      } else if ((item.featuresCount ?? 0) > 0) {
+        quantityLabel = `${formatNumber(item.featuresCount ?? 0)} fitur`;
+      } else if ((item.areaHa ?? 0) > 0) {
+        quantityLabel = `${formatNumber(item.areaHa ?? 0, { maximumFractionDigits: 2 })} ha`;
+      }
 
-        return {
-          id: item.id,
-          data: item,
-          columns: [
-            {
-              value: layerDisplayName,
-              td: (
-                <VStack align={"start"} gap={"2xs"}>
-                  <ClampedP maxW={"220px"}>{layerDisplayName}</ClampedP>
+      return {
+        id: item.id,
+        data: item,
+        columns: [
+          {
+            value: layerDisplayName,
+            td: (
+              <VStack align={"start"} gap={"2xs"}>
+                <ClampedP maxW={"220px"}>{layerDisplayName}</ClampedP>
 
-                  <P fontSize={"xs"} color={"fg.subtle"} fontFamily={"mono"}>
-                    {`ID: ${item.id}`}
-                  </P>
-                </VStack>
-              ),
-              align: "start" as const,
-            },
-            {
-              value: item.spatialBasis,
-              td: <IgtBasisBadge>{item.spatialBasis}</IgtBasisBadge>,
-              align: "start" as const,
-            },
-            {
-              value: quantityLabel,
-              td: (
-                <P fontSize={"sm"} whiteSpace={"nowrap"}>
-                  {quantityLabel}
+                <P fontSize={"xs"} color={"fg.subtle"} fontFamily={"mono"}>
+                  {`ID: ${item.id}`}
                 </P>
-              ),
-              align: "start" as const,
-            },
-            {
-              value: isVisibleOnMap ? "Tampil" : "Sembunyi",
-              td: (
-                <Center>
-                  <Switch
-                    checked={isVisibleOnMap}
-                    onCheckedChange={({ checked }) => {
-                      handleToggleLayer(item, checked);
-                    }}
-                    tooltip={
-                      isVisibleOnMap
-                        ? "Sembunyikan dari Peta"
-                        : "Tampilkan di Peta"
-                    }
-                    aria-label={`Toggle visibilitas peta untuk ${layerDisplayName}`}
-                    size={"sm"}
-                  />
-                </Center>
-              ),
-              align: "center" as const,
-            },
-          ],
-        };
-      },
-    );
+              </VStack>
+            ),
+            align: "start" as const,
+          },
+          {
+            value: item.spatialBasis,
+            td: <IgtBasisBadge>{item.spatialBasis}</IgtBasisBadge>,
+            align: "start" as const,
+          },
+          {
+            value: quantityLabel,
+            td: (
+              <P fontSize={"sm"} whiteSpace={"nowrap"}>
+                {quantityLabel}
+              </P>
+            ),
+            align: "start" as const,
+          },
+          {
+            value: isVisibleOnMap ? "Tampil" : "Sembunyi",
+            td: (
+              <Center>
+                <Switch
+                  checked={isVisibleOnMap}
+                  onCheckedChange={({ checked }) => {
+                    handleToggleLayer(item, checked);
+                  }}
+                  tooltip={
+                    isVisibleOnMap
+                      ? "Sembunyikan dari Peta"
+                      : "Tampilkan di Peta"
+                  }
+                  aria-label={`Toggle visibilitas peta untuk ${layerDisplayName}`}
+                  size={"sm"}
+                />
+              </Center>
+            ),
+            align: "center" as const,
+          },
+        ],
+      };
+    };
+
+    const items: FormattedListItem<MyDataItem>[] = layers
+      .filter(hasWorkspaceLayerVolume)
+      .map(mapLayerToItem);
+
+    const zeroVolumeItems: FormattedListItem<MyDataItem>[] = layers
+      .filter((item) => !hasWorkspaceLayerVolume(item))
+      .map(mapLayerToItem);
 
     const itemActions: DataViewItemActionsGenerator<MyDataItem>[] = [
       {
@@ -734,7 +759,7 @@ export const MitraMyDataWorkspaceDetailPage = () => {
       },
     ];
 
-    return { headers, items, itemActions };
+    return { headers, items, zeroVolumeItems, itemActions };
   }, [
     workspace?.layers,
     workspace?.apiKey,
@@ -966,17 +991,102 @@ export const MitraMyDataWorkspaceDetailPage = () => {
                 />
               </Center>
             ) : (
-              <DataViewTable.Root<MyDataItem>
-                headers={dataList.headers}
-                items={dataList.items}
-                itemActions={dataList.itemActions}
-                withNumbering={true}
-                pb={0}
-                rounded={0}
-              >
-                <DataViewTable.Header />
-                <DataViewTable.Body />
-              </DataViewTable.Root>
+              <VStack w={"full"} gap={0} align={"stretch"}>
+                {dataList.items.length > 0 && (
+                  <DataViewTable.Root<MyDataItem>
+                    headers={dataList.headers}
+                    items={dataList.items}
+                    itemActions={dataList.itemActions}
+                    withNumbering={true}
+                    pb={0}
+                    rounded={0}
+                  >
+                    <DataViewTable.Header />
+                    <DataViewTable.Body />
+                  </DataViewTable.Root>
+                )}
+
+                {/* Collapsible Section for 0 Volume Layers */}
+                {dataList.zeroVolumeItems.length > 0 && (
+                  <VStack w={"full"} gap={0} p={"md"}>
+                    <Collapsible.Root
+                      opened={!isZeroVolumeCollapsed}
+                      w={"full"}
+                    >
+                      <HStack
+                        justify={"space-between"}
+                        align={"center"}
+                        w={"full"}
+                        p={"sm"}
+                        bg={"bg.subtle"}
+                        rounded={theme.radii.component}
+                        cursor={"pointer"}
+                        onClick={() =>
+                          setIsZeroVolumeCollapsed((prev) => !prev)
+                        }
+                      >
+                        <HStack gap={"xs"} align={"center"}>
+                          <AppIcon icon={InfoIcon} color={"fg.muted"} />
+                          <P fontSize={"sm"} fontWeight={"medium"}>
+                            {`Layer tanpa data spasial pada AOI (${formatNumber(dataList.zeroVolumeItems.length)})`}
+                          </P>
+                        </HStack>
+
+                        <HStack gap={"2xs"} align={"center"}>
+                          <P fontSize={"xs"} color={"fg.muted"}>
+                            {isZeroVolumeCollapsed ? "Lihat Layer" : "Tutup"}
+                          </P>
+                          <AppIcon
+                            icon={
+                              isZeroVolumeCollapsed
+                                ? ChevronDownIcon
+                                : ChevronUpIcon
+                            }
+                            color={"fg.muted"}
+                          />
+                        </HStack>
+                      </HStack>
+
+                      <Collapsible.Content>
+                        <VStack
+                          align={"stretch"}
+                          gap={0}
+                          mt={"xs"}
+                          rounded={theme.radii.component}
+                          border={"1px solid"}
+                          borderColor={"border.subtle"}
+                          bg={"bg.body"}
+                          overflow={"hidden"}
+                        >
+                          <Box p={"sm"} bg={"bg.subtle"}>
+                            <P fontSize={"xs"} color={"fg.muted"}>
+                              {
+                                "Layer di bawah ini tidak memiliki objek spasial (0 bidang / 0 ha) pada area AOI yang dipilih."
+                              }
+                            </P>
+                          </Box>
+                          <Separator borderColor={"bg.canvas"} />
+                          <DataViewTable.Root<MyDataItem>
+                            headers={dataList.headers}
+                            items={dataList.zeroVolumeItems}
+                            itemActions={dataList.itemActions}
+                            virtualized={false}
+                            withNumbering={true}
+                            roundedTop={0}
+                            overflowY={"visible"}
+                            overflowX={"auto"}
+                            maxH={"none"}
+                            flex={"unset"}
+                          >
+                            <DataViewTable.Header />
+                            <DataViewTable.Body />
+                          </DataViewTable.Root>
+                        </VStack>
+                      </Collapsible.Content>
+                    </Collapsible.Root>
+                  </VStack>
+                )}
+              </VStack>
             )}
           </VStack>
         </Container.Body>

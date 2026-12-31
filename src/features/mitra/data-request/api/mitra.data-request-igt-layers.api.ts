@@ -10,6 +10,8 @@ import { createPaginationMeta } from "@/shared/types/common-response.type";
 import { normalizeApiUrl } from "@/shared/utils/url/url.utils";
 import { getUserSession } from "@/shared/utils/user/user-session.utils";
 
+const IGT_LAYERS_PAGE_LIMIT = 200;
+
 export async function getIgtLayers(
   signal?: AbortSignal,
 ): Promise<IgtLayersResponse> {
@@ -26,14 +28,45 @@ export async function getIgtLayers(
     ? "/api/internal/igt-layers"
     : "/api/mitra/igt-layers";
 
-  const response = await apiClient.get<IgtLayersApiResponse>(endpoint, {
+  const firstResponse = await apiClient.get<IgtLayersApiResponse>(endpoint, {
+    params: {
+      page: 1,
+      limit: IGT_LAYERS_PAGE_LIMIT,
+    },
     signal,
   });
 
-  const resolvedData = response.data ?? response;
-  const rawItems = resolvedData.items;
+  const resolvedData = firstResponse.data ?? firstResponse;
+  const firstPageItems = resolvedData.items;
 
-  if (Array.isArray(rawItems)) {
+  if (Array.isArray(firstPageItems)) {
+    const rawPag = resolvedData.pagination;
+    const totalPages = Math.max(1, Number(rawPag?.totalPages) || 1);
+    const rawItems = [...firstPageItems];
+
+    if (totalPages > 1) {
+      const remainingRequests = [];
+      for (let page = 2; page <= totalPages; page += 1) {
+        remainingRequests.push(
+          apiClient.get<IgtLayersApiResponse>(endpoint, {
+            params: {
+              page,
+              limit: IGT_LAYERS_PAGE_LIMIT,
+            },
+            signal,
+          }),
+        );
+      }
+
+      const remainingResponses = await Promise.all(remainingRequests);
+      for (const pageResponse of remainingResponses) {
+        const pageData = pageResponse.data ?? pageResponse;
+        if (Array.isArray(pageData.items)) {
+          rawItems.push(...pageData.items);
+        }
+      }
+    }
+
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const items: IgtLayerItem[] = rawItems.map((raw: any) => {
       const workspaceName =
@@ -115,17 +148,16 @@ export async function getIgtLayers(
       };
     });
 
-    const rawPag = resolvedData.pagination;
     const pagination = rawPag
       ? {
-          totalItems: rawPag.totalItems,
-          totalPages: rawPag.totalPages,
-          currentPage: rawPag.currentPage,
-          itemsPerPage: rawPag.itemsPerPage,
-          hasNextPage: rawPag.currentPage < rawPag.totalPages,
-          hasPrevPage: rawPag.currentPage > 1,
+          totalItems: rawPag.totalItems ?? items.length,
+          totalPages: 1,
+          currentPage: 1,
+          itemsPerPage: items.length || IGT_LAYERS_PAGE_LIMIT,
+          hasNextPage: false,
+          hasPrevPage: false,
         }
-      : createPaginationMeta(1, items.length || 10, items.length);
+      : createPaginationMeta(1, items.length || IGT_LAYERS_PAGE_LIMIT, items.length);
 
     return {
       items,
@@ -134,6 +166,6 @@ export async function getIgtLayers(
   }
 
   throw new Error(
-    response.message || "Gagal memuat data layer IGT dari server.",
+    firstResponse.message || "Gagal memuat data layer IGT dari server.",
   );
 }

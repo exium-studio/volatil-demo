@@ -10,10 +10,12 @@ import type {
   FormattedTableHeader,
 } from "@/design-system/components/data-display/types/data-view-table.type";
 import { DataViewTable } from "@/design-system/components/data-display/ui/data-view-table";
+import { Collapsible } from "@/design-system/components/disclosure/ui/collapsible";
 import { ConfirmationTrigger } from "@/design-system/components/feedback/ui/confirmation-trigger";
 import { Skeleton } from "@/design-system/components/feedback/ui/skeleton";
 import { AppIcon } from "@/design-system/components/icon/ui/app-icon";
 import { Switch } from "@/design-system/components/input/ui/switch";
+import { Box } from "@/design-system/components/layout/ui/box";
 import { Container } from "@/design-system/components/layout/ui/container";
 import { HStack, VStack } from "@/design-system/components/layout/ui/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/ui/grid";
@@ -59,16 +61,19 @@ import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import {
   CheckCircleIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
   EyeIcon,
   EyeOffIcon,
   FocusIcon,
   HandshakeIcon,
+  InfoIcon,
   MapPlusIcon,
   ReceiptTextIcon,
   RefreshCwIcon,
   ShieldCheckIcon,
 } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { MAP_EVENTS_MAP } from "@/design-system/components/map/constants/map.config";
 import { DRAW_FILL_LAYER_ID } from "@/design-system/components/map/hooks/use-map-draw";
@@ -688,11 +693,27 @@ const OrderSummary = (props: OrderSummaryProps) => {
   );
 };
 
+const hasOrderLayerVolume = (item: CartOrderItem): boolean => {
+  const basis = item.spatialBasis ?? item.igtBasis;
+  if (basis === "bidang") {
+    return (item.featuresCount ?? 0) > 0;
+  }
+  if (basis === "kawasan") {
+    return (item.areaHa ?? 0) > 0;
+  }
+  return (item.featuresCount ?? 0) > 0 || (item.areaHa ?? 0) > 0;
+};
+
 const OrderLayerDataView = (props: OrderLayerDataViewProps) => {
   const { order } = props;
 
   // Stores
+  const { theme } = useThemeStore();
   const { enabledLayerIds, setLayerEnabled } = useOrderReviewLayerStore();
+
+  // States
+  const [isZeroVolumeCollapsed, setIsZeroVolumeCollapsed] =
+    useState<boolean>(true);
 
   // Hooks
   const { flyTo } = useFlyToLayer();
@@ -739,81 +760,90 @@ const OrderLayerDataView = (props: OrderLayerDataViewProps) => {
       { th: "Tampilkan di Peta", align: "center" },
     ];
 
-    const items: FormattedListItem<CartOrderItem>[] = (order.items ?? []).map(
-      (item) => {
-        const previewUrl = item.previewWmsUrl || item.wmsUrl || "";
+    const mapOrderItemToRow = (
+      item: CartOrderItem,
+    ): FormattedListItem<CartOrderItem> => {
+      const previewUrl = item.previewWmsUrl || item.wmsUrl || "";
 
-        return {
-          id: item.id,
-          data: item,
-          columns: [
-            {
-              value: item.sourceLayerTitle,
-              td: (
-                <VStack align={"start"}>
-                  <P>{item.sourceLayerTitle}</P>
-                  <P fontSize={"xs"} color={"fg.subtle"}>
-                    {item.sourceLayerId}
-                  </P>
-                </VStack>
-              ),
-              align: "start" as const,
-            },
-            {
-              value: item.spatialBasis,
-              td: <IgtBasisBadge>{item.spatialBasis}</IgtBasisBadge>,
-              align: "start" as const,
-            },
-            {
-              value: previewUrl,
-              td: (
-                <Url
-                  url={previewUrl}
-                  label={"Salin WMS URL"}
-                  isExternalLink={false}
-                  w={"240px"}
-                  minW={"240px"}
-                />
-              ),
-              align: "start" as const,
-            },
-            {
-              value: item.featuresCount,
-              td: (
-                <P textAlign={"center"}>
-                  {item.spatialBasis === "kawasan"
-                    ? `${formatNumber(item.areaHa ?? 0)} ha`
-                    : `${formatNumber(item.featuresCount ?? 0)} bidang`}
+      return {
+        id: item.id,
+        data: item,
+        columns: [
+          {
+            value: item.sourceLayerTitle,
+            td: (
+              <VStack align={"start"}>
+                <P>{item.sourceLayerTitle}</P>
+                <P fontSize={"xs"} color={"fg.subtle"}>
+                  {item.sourceLayerId}
                 </P>
-              ),
-              align: "end" as const,
-            },
-            // {
-            //   value: item.subtotalPrice ?? 0,
-            //   td: <P>{formatCurrency(item.subtotalPrice ?? 0)}</P>,
-            //   align: "end" as const,
-            // },
-            {
-              value: enabledLayerIds[item.sourceLayerId] ?? false,
-              td: (
-                <Switch
-                  checked={enabledLayerIds[item.sourceLayerId] ?? false}
-                  onCheckedChange={({ checked }) => {
-                    handleToggleLayer(item, checked);
-                  }}
-                  tooltip={
-                    (enabledLayerIds[item.sourceLayerId] ?? false)
-                      ? "Sembunyikan dari Peta"
-                      : "Tampilkan di Peta"
-                  }
-                />
-              ),
-              align: "center" as const,
-            },
-          ],
-        };
-      },
-    );
+              </VStack>
+            ),
+            align: "start" as const,
+          },
+          {
+            value: item.spatialBasis,
+            td: <IgtBasisBadge>{item.spatialBasis}</IgtBasisBadge>,
+            align: "start" as const,
+          },
+          {
+            value: previewUrl,
+            td: (
+              <Url
+                url={previewUrl}
+                label={"Salin WMS URL"}
+                isExternalLink={false}
+                w={"240px"}
+                minW={"240px"}
+              />
+            ),
+            align: "start" as const,
+          },
+          {
+            value: item.featuresCount,
+            td: (
+              <P textAlign={"center"}>
+                {item.spatialBasis === "kawasan"
+                  ? `${formatNumber(item.areaHa ?? 0)} ha`
+                  : `${formatNumber(item.featuresCount ?? 0)} bidang`}
+              </P>
+            ),
+            align: "end" as const,
+          },
+          // {
+          //   value: item.subtotalPrice ?? 0,
+          //   td: <P>{formatCurrency(item.subtotalPrice ?? 0)}</P>,
+          //   align: "end" as const,
+          // },
+          {
+            value: enabledLayerIds[item.sourceLayerId] ?? false,
+            td: (
+              <Switch
+                checked={enabledLayerIds[item.sourceLayerId] ?? false}
+                onCheckedChange={({ checked }) => {
+                  handleToggleLayer(item, checked);
+                }}
+                tooltip={
+                  (enabledLayerIds[item.sourceLayerId] ?? false)
+                    ? "Sembunyikan dari Peta"
+                    : "Tampilkan di Peta"
+                }
+              />
+            ),
+            align: "center" as const,
+          },
+        ],
+      };
+    };
+
+    const orderItems = order.items ?? [];
+    const items: FormattedListItem<CartOrderItem>[] = orderItems
+      .filter(hasOrderLayerVolume)
+      .map(mapOrderItemToRow);
+
+    const zeroVolumeItems: FormattedListItem<CartOrderItem>[] = orderItems
+      .filter((item) => !hasOrderLayerVolume(item))
+      .map(mapOrderItemToRow);
 
     const itemActions = [
       {
@@ -841,22 +871,96 @@ const OrderLayerDataView = (props: OrderLayerDataViewProps) => {
       },
     ];
 
-    return { headers, items, itemActions };
+    return { headers, items, zeroVolumeItems, itemActions };
   }, [order.items, enabledLayerIds, handleToggleLayer, handleFlyToLayer]);
 
   return (
-    <VStack flex={1} w={"full"}>
-      <DataViewTable.Root<CartOrderItem>
-        headers={dataList.headers}
-        items={dataList.items}
-        itemActions={dataList.itemActions}
-        withNumbering
-        pb={0}
-        rounded={0}
-      >
-        <DataViewTable.Header />
-        <DataViewTable.Body />
-      </DataViewTable.Root>
+    <VStack flex={1} w={"full"} gap={0} align={"stretch"}>
+      {dataList.items.length > 0 && (
+        <DataViewTable.Root<CartOrderItem>
+          headers={dataList.headers}
+          items={dataList.items}
+          itemActions={dataList.itemActions}
+          withNumbering={true}
+          pb={0}
+          rounded={0}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+      )}
+
+      {/* Collapsible Section for 0 Volume Layers */}
+      {dataList.zeroVolumeItems.length > 0 && (
+        <VStack w={"full"} gap={0} p={"md"}>
+          <Collapsible.Root opened={!isZeroVolumeCollapsed} w={"full"}>
+            <HStack
+              justify={"space-between"}
+              align={"center"}
+              w={"full"}
+              p={"sm"}
+              bg={"bg.subtle"}
+              rounded={theme.radii.component}
+              cursor={"pointer"}
+              onClick={() => setIsZeroVolumeCollapsed((prev) => !prev)}
+            >
+              <HStack gap={"xs"} align={"center"}>
+                <AppIcon icon={InfoIcon} color={"fg.muted"} />
+                <P fontSize={"sm"} fontWeight={"medium"}>
+                  {`Layer tanpa data spasial pada AOI (${formatNumber(dataList.zeroVolumeItems.length)})`}
+                </P>
+              </HStack>
+
+              <HStack gap={"2xs"} align={"center"}>
+                <P fontSize={"xs"} color={"fg.muted"}>
+                  {isZeroVolumeCollapsed ? "Lihat Layer" : "Tutup"}
+                </P>
+                <AppIcon
+                  icon={isZeroVolumeCollapsed ? ChevronDownIcon : ChevronUpIcon}
+                  color={"fg.muted"}
+                />
+              </HStack>
+            </HStack>
+
+            <Collapsible.Content>
+              <VStack
+                align={"stretch"}
+                gap={0}
+                mt={"xs"}
+                rounded={theme.radii.component}
+                border={"1px solid"}
+                borderColor={"border.subtle"}
+                bg={"bg.body"}
+                overflow={"hidden"}
+              >
+                <Box p={"sm"} bg={"bg.subtle"}>
+                  <P fontSize={"xs"} color={"fg.muted"}>
+                    {
+                      "Layer di bawah ini tidak memiliki objek spasial (0 bidang / 0 ha) pada area AOI yang dipilih."
+                    }
+                  </P>
+                </Box>
+                <Separator borderColor={"bg.canvas"} />
+                <DataViewTable.Root<CartOrderItem>
+                  headers={dataList.headers}
+                  items={dataList.zeroVolumeItems}
+                  itemActions={dataList.itemActions}
+                  virtualized={false}
+                  withNumbering={true}
+                  roundedTop={0}
+                  overflowY={"visible"}
+                  overflowX={"auto"}
+                  maxH={"none"}
+                  flex={"unset"}
+                >
+                  <DataViewTable.Header />
+                  <DataViewTable.Body />
+                </DataViewTable.Root>
+              </VStack>
+            </Collapsible.Content>
+          </Collapsible.Root>
+        </VStack>
+      )}
     </VStack>
   );
 };
